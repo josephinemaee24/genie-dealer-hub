@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Genie Financing — Dealer Quick Hub</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Plus Jakarta Sans & Nunito Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Nunito"', 'sans-serif'],
+          },
+          colors: {
+            skysoft: {
+              50: '#F3F9FF',
+              100: '#E3F2FD',
+              200: '#C5E4FD',
+              300: '#93CEFB',
+              500: '#2E8BE6',
+              600: '#1C71C7',
+              800: '#16467A',
+              900: '#0F3057',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth subtle scroll & custom scrollbar hiding for mobile pill bar */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .tab-animate {
+      animation: popIn 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-b from-skysoft-100 via-skysoft-50 to-white min-h-screen text-slate-700 antialiased selection:bg-skysoft-200 selection:text-skysoft-900">
+
+  <!-- Main Centered Mobile-First Container -->
+  <div class="max-w-[680px] mx-auto px-4 pt-5 pb-12">
+
+    <!-- Cute Bunting & Header Card -->
+    <header class="relative bg-white rounded-3xl border border-skysoft-200 shadow-sm overflow-hidden mb-5">
+      <!-- Decorative Pastel Bunting SVG Top Bar -->
+      <div class="w-full overflow-hidden leading-none">
+        <svg viewBox="0 0 680 34" class="w-full h-7" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,0 L48,0 L24,26 Z" fill="#BCE0FD" />
+          <path d="M48,0 L96,0 L72,22 Z" fill="#E3F2FD" />
+          <path d="M96,0 L144,0 L120,26 Z" fill="#93CEFB" />
+          <path d="M144,0 L192,0 L168,20 Z" fill="#D7ECFE" />
+          <path d="M192,0 L240,0 L216,25 Z" fill="#BCE0FD" />
+          <path d="M440,0 L488,0 L464,25 Z" fill="#BCE0FD" />
+          <path d="M488,0 L536,0 L512,20 Z" fill="#D7ECFE" />
+          <path d="M536,0 L584,0 L560,26 Z" fill="#93CEFB" />
+          <path d="M584,0 L632,0 L608,22 Z" fill="#E3F2FD" />
+          <path d="M632,0 L680,0 L656,26 Z" fill="#BCE0FD" />
+        </svg>
+      </div>
+
+      <div class="px-5 pt-2 pb-6 text-center">
+        <!-- Cute Minimalist Car Mascot Badge -->
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-skysoft-100 border border-skysoft-200 mb-3 shadow-inner">
+          <svg class="w-10 h-10 text-skysoft-600" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Cute Chibi Car -->
+            <path d="M14 34L19 21C20.5 17.5 23.5 16 27 16H37C40.5 16 43.5 17.5 45 21L50 34" fill="#93CEFB" stroke="#16467A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="8" y="31" width="48" height="17" rx="8.5" fill="#E3F2FD" stroke="#16467A" stroke-width="3"/>
+            <!-- Windshield -->
+            <path d="M21 23H43L46 31H18L21 23Z" fill="#FFFFFF" stroke="#16467A" stroke-width="2.5" stroke-linejoin="round"/>
+            <!-- Cute Eyes & Smile -->
+            <circle cx="20" cy="39" r="2.2" fill="#16467A"/>
+            <circle cx="44" cy="39" r="2.2" fill="#16467A"/>
+            <path d="M29 40.5C30.5 42 33.5 42 35 40.5" stroke="#16467A" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Wheels -->
+            <rect x="13" y="48" width="9" height="6" rx="3" fill="#16467A"/>
+            <rect x="42" y="48" width="9" height="6" rx="3" fill="#16467A"/>
+            <!-- Sparkle -->
+            <path d="M55 14L56.5 17.5L60 19L56.5 20.5L55 24L53.5 20.5L50 19L53.5 17.5L55 14Z" fill="#38BDF8"/>
+          </svg>
+        </div>
+
+        <h1 class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-skysoft-900">
+          GENIE FINANCING — DEALER QUICK HUB
+        </h1>
+        <p class="mt-1.5 text-xs sm:text-sm font-medium text-skysoft-600 bg-skysoft-50 inline-block px-3.5 py-1 rounded-full border border-skysoft-100">
+          Fast Process &bull; Easy Submissions &bull; All Links &amp; Guides in One Place
+        </p>
+      </div>
+    </header>
+
+    <!-- Top Navigation Pill Tabs -->
+    <nav aria-label="Dealer Guide Sections" class="sticky top-2 z-30 mb-5 bg-white/90 backdrop-blur-md p-1.5 rounded-2xl border border-skysoft-200 shadow-sm">
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5" role="tablist">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-tab="links"
+          onclick="switchTab('links')"
+          class="tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-200 bg-skysoft-500 text-white shadow-sm flex items-center justify-center gap-1.5"
+        >
+          <span>🔗</span>
+          <span>Links &amp; Portals</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-tab="guidelines"
+          onclick="switchTab('guidelines')"
+          class="tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-200 text-skysoft-800 hover:bg-skysoft-50 flex items-center justify-center gap-1.5"
+        >
+          <span>✨</span>
+          <span>Loan Guidelines</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-tab="reference"
+          onclick="switchTab('reference')"
+          class="tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-200 text-skysoft-800 hover:bg-skysoft-50 flex items-center justify-center gap-1.5"
+        >
+          <span>📋</span>
+          <span>Submission Ref</span>
+        </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-tab="checklist"
+          onclick="switchTab('checklist')"
+          class="tab-btn px-3 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-200 text-skysoft-800 hover:bg-skysoft-50 flex items-center justify-center gap-1.5"
+        >
+          <span>✅</span>
+          <span>Disbursement</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: LINKS & PORTALS (Default Active)                   -->
+    <!-- ========================================================= -->
+    <main id="tab-links" class="tab-panel tab-animate space-y-4">
+
+      <!-- Card 1: Submit New Case -->
+      <section class="bg-white rounded-3xl border border-skysoft-200 shadow-sm overflow-hidden">
+        <div class="bg-skysoft-100/80 px-5 py-3 border-b border-skysoft-200 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-xl bg-white text-skysoft-600 font-display font-extrabold text-sm flex items-center justify-center border border-skysoft-200 shadow-xs">1</span>
+            <h2 class="font-display font-extrabold text-skysoft-900 text-base">SUBMIT NEW CASE</h2>
+          </div>
+          <!-- Minimalist Laptop Car Icon -->
+          <svg class="w-6 h-6 text-skysoft-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="12" rx="2" />
+            <path d="M2 20h20" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="p-5">
+          <p class="text-sm font-semibold text-slate-700 mb-1">Submit Case Portal</p>
+          <p class="text-xs text-skysoft-600 font-mono break-all bg-skysoft-50 px-3 py-2 rounded-xl border border-skysoft-100 mb-4">
+            https://loms.geniefintech.com
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <a
+              href="https://loms.geniefintech.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-skysoft-500 hover:bg-skysoft-600 active:scale-[0.99] text-white font-bold text-sm px-4 py-3 rounded-2xl shadow-sm transition"
+            >
+              <span>Open Portal</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              onclick="copyText('https://loms.geniefintech.com', 'LOMS Portal link copied!')"
+              class="inline-flex items-center justify-center gap-1.5 bg-skysoft-50 hover:bg-skysoft-100 active:scale-[0.99] text-skysoft-800 border border-skysoft-200 font-bold text-xs sm:text-sm px-4 py-3 rounded-2xl transition"
+            >
+              <svg class="w-4 h-4 text-skysoft-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+              </svg>
+              <span>Copy Link</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 2: Dealer Submission Tracking Form (Google Form) -->
+      <section class="bg-white rounded-3xl border border-skysoft-200 shadow-sm overflow-hidden">
+        <div class="bg-skysoft-100/80 px-5 py-3 border-b border-skysoft-200 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-xl bg-white text-skysoft-600 font-display font-extrabold text-sm flex items-center justify-center border border-skysoft-200 shadow-xs">2</span>
+            <h2 class="font-display font-extrabold text-skysoft-900 text-base">DEALER SUBMISSION TRACKING FORM</h2>
+          </div>
+          <!-- Checklist Form Icon -->
+          <svg class="w-6 h-6 text-skysoft-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+        </div>
+
+        <div class="p-5">
+          <p class="text-sm font-semibold text-slate-700 mb-1">Google Form — Dealer Submission Tracking</p>
+          <p class="text-xs text-skysoft-600 font-mono break-all bg-skysoft-50 px-3 py-2 rounded-xl border border-skysoft-100 mb-4">
+            https://docs.google.com/forms/d/e/1FAIpQLScdUjY3_xT6FJ0SxJo_0hEV979Fi-If2jv-Fpp9SBer_Nijyg/viewform
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLScdUjY3_xT6FJ0SxJo_0hEV979Fi-If2jv-Fpp9SBer_Nijyg/viewform"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-skysoft-500 hover:bg-skysoft-600 active:scale-[0.99] text-white font-bold text-sm px-4 py-3 rounded-2xl shadow-sm transition"
+            >
+              <span>Open Form</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              onclick="copyText('https://docs.google.com/forms/d/e/1FAIpQLScdUjY3_xT6FJ0SxJo_0hEV979Fi-If2jv-Fpp9SBer_Nijyg/viewform', 'Google Form link copied!')"
+              class="inline-flex items-center justify-center gap-1.5 bg-skysoft-50 hover:bg-skysoft-100 active:scale-[0.99] text-skysoft-800 border border-skysoft-200 font-bold text-xs sm:text-sm px-4 py-3 rounded-2xl transition"
+            >
+              <svg class="w-4 h-4 text-skysoft-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+              </svg>
+              <span>Copy Link</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 3: Agreement & Ins Quotation -->
+      <section class="bg-white rounded-3xl border border-skysoft-200 shadow-sm overflow-hidden">
+        <div class="bg-skysoft-100/80 px-5 py-3 border-b border-skysoft-200 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-xl bg-white text-skysoft-600 font-display font-extrabold text-sm flex items-center justify-center border border-skysoft-200 shadow-xs">3</span>
+            <h2 class="font-display font-extrabold text-skysoft-900 text-base">AGREEMENT &amp; INS QUOTATION</h2>
+          </div>
+          <!-- Document Icon -->
+          <svg class="w-6 h-6 text-skysoft-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+
+        <div class="p-5">
+          <p class="text-sm font-semibold text-slate-700 mb-1">Request for Agreement &amp; Insurance Quotation</p>
+          <p class="text-xs text-skysoft-600 font-mono break-all bg-skysoft-50 px-3 py-2 rounded-xl border border-skysoft-100 mb-4">
+            https://carrogroup.larksuite.com/share/base/form/shrusyH6cegCgTQmcgXEJBQpUN6
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <a
+              href="https://carrogroup.larksuite.com/share/base/form/shrusyH6cegCgTQmcgXEJBQpUN6"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-skysoft-500 hover:bg-skysoft-600 active:scale-[0.99] text-white font-bold text-sm px-4 py-3 rounded-2xl shadow-sm transition"
+            >
+              <span>Open Form</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              onclick="copyText('https://carrogroup.larksuite.com/share/base/form/shrusyH6cegCgTQmcgXEJBQpUN6', 'Request form link copied!')"
+              class="inline-flex items-center justify-center gap-1.5 bg-skysoft-50 hover:bg-skysoft-100 active:scale-[0.99] text-skysoft-800 border border-skysoft-200 font-bold text-xs sm:text-sm px-4 py-3 rounded-2xl transition"
+            >
+              <svg class="w-4 h-4 text-skysoft-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+              </svg>
+              <span>Copy Link</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 4: Ehak & Online Insurance -->
+      <section class="bg-white rounded-3xl border border-skysoft-200 shadow-sm overflow-hidden">
+        <div class="bg-skysoft-100/80 px-5 py-3 border-b border-skysoft-200 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-xl bg-white text-skysoft-600 font-display font-extrabold text-sm flex items-center justify-center border border-skysoft-200 shadow-xs">4</span>
+            <h2 class="font-display font-extrabold text-skysoft-900 text-base">EHAK &amp; ONLINE INSURANCE</h2>
+          </div>
+          <!-- Mail Icon -->
+          <svg class="w-6 h-6 text-skysoft-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+        </div>
+
+        <div class="p-5 space-y-4">
+          <p class="text-sm font-semibold text-slate-700">Request Ehak &amp; Online Insurance via Email</p>
+
+          <!-- Email Recipients List with Individual Copy Buttons -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2 bg-skysoft-50 px-3.5 py-2.5 rounded-2xl border border-skysoft-100">
+              <div class="min-w-0">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-skysoft-600 block">To</span>
+                <span class="text-xs sm:text-sm font-semibold text-skysoft-900 break-all">ehak@geniefinancing.com</span>
+              </div>
+              <button
+                type="button"
+                onclick="copyText('ehak@geniefinancing.com', 'Copied ehak@geniefinancing.com')"
+                class="shrink-0 bg-white hover:bg-skysoft-100 text-skysoft-700 border border-skysoft-200 text-xs font-bold px-3 py-2 rounded-xl transition"
+              >
+                Copy Email
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 bg-skysoft-50 px-3.5 py-2.5 rounded-2xl border border-skysoft-100">
+              <div class="min-w-0">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-skysoft-600 block">CC</span>
+                <span class="text-xs sm:text-sm font-semibold text-skysoft-900 break-all">josephine.wong@geniefinancing.com</span>
+              </div>
+              <button
+                type="button"
+                onclick="copyText('josephine.wong@geniefinancing.com', 'Copied josephine.wong@geniefinancing.com')"
+                class="shrink-0 bg-white hover:bg-skysoft-100 text-skysoft-700 border border-skysoft-200 text-xs font-bold px-3 py-2 rounded-xl transition"
+              >
+                Copy Email
+              </button>
+            </div>
+          </div>
+
+          <!-- Highlighted Attachment Reminder Box -->
+          <div class="bg-skysoft-100/70 border border-skysoft-200 rounded-2xl p-4">
+            <div class="flex items-center gap-2 text-skysoft-900 font-display font-extrabold text-xs sm:text-sm mb-2">
+              <span>📎</span>
+              <span>ATTACH DOCUMENTS NEEDED:</span>
+            </div>
+            <ul class="space-y-1.5 text-xs sm:text-sm font-semibold text-skysoft-800 pl-1">
+              <li class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-white text-skysoft-600 text-xs font-bold flex items-center justify-center border border-skysoft-200">1</span>
+                <span>INS Quotation</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-white text-skysoft-600 text-xs font-bold flex items-center justify-center border border-skysoft-200">2</span>
+                <span>VOC</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Mailto Action Button -->
+          <a
+            href="mailto:ehak@geniefinancing.com?cc=josephine.wong@geniefinancing.com&subject=Request%20Ehak%20%26%20Online%20Insurance"
+            class="w-full inline-flex items-center justify-center gap-2 bg-skysoft-500 hover:bg-skysoft-600 active:scale-[0.99] text-white font-bold text-sm px-4 py-3.5 rounded-2xl shadow-sm transition"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>Send Email Now</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: LOAN GUIDELINES                                    -->
+    <!-- ========================================================= -->
+    <section id="tab-guidelines" class="tab-panel hidden tab-animate space-y-4">
+
+      <!-- Loan Key Packages -->
+      <div class="bg-white rounded-3xl border border-skysoft-200 shadow-sm p-5">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="w-8 h-8 rounded-xl bg-skysoft-100 text-skysoft-600 flex items-center justify-center text-base">✨</span>
+          <h2 class="font-display font-extrabold text-skysoft-900 text-base sm:text-lg">LOAN KEY PACKAGES</h2>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <div class="bg-skysoft-50 border border-skysoft-100 rounded-2xl p-3.5">
+            <span class="text-[11px] font-bold uppercase text-skysoft-600 block">Interest</span>
+            <span class="font-display font-extrabold text-skysoft-900 text-base sm:text-lg">6% – 10%</span>
+          </div>
+          <div class="bg-skysoft-50 border border-skysoft-100 rounded-2xl p-3.5">
+            <span class="text-[11px] font-bold uppercase text-skysoft-600 block">Tenure</span>
+            <span class="font-display font-extrabold text-skysoft-900 text-base sm:text-lg">Up to 9 Years</span>
+          </div>
+          <div class="bg-skysoft-50 border border-skysoft-100 rounded-2xl p-3.5">
+            <span class="text-[11px] font-bold uppercase text-skysoft-600 block">Loan Amount</span>
+            <span class="font-display font-extrabold text-skysoft-900 text-base sm:text-lg">Up to RM80,000</span>
+          </div>
+          <div class="bg-skysoft-50 border border-skysoft-100 rounded-2xl p-3.5">
+            <span class="text-[11px] font-bold uppercase text-skysoft-600 block">MOF</span>
+            <span class="font-display font-extrabold text-skysoft-900 text-base sm:text-lg">Up to 90%</span>
+          </div>
+          <div class="col-span-2 bg-skysoft-50 border border-skysoft-100 rounded-2xl p-3.5">
+            <span class="text-[11px] font-bold uppercase text-skysoft-600 block">Car Age + Tenure</span>
+            <span class="font-display font-extrabold text-skysoft-900 text-base sm:text-lg">Max 20 Years</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cases Accepted -->
+      <div class="bg-white rounded-3xl border border-skysoft-200 shadow-sm p-5">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center text-sm font-bold">✔️</span>
+          <h2 class="font-display font-extrabold text-skysoft-900 text-base sm:text-lg">CASES ACCEPTED</h2>
+        </div>
+
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm font-medium text-slate-700">
+          <li class="flex items-start gap-2.5 bg-skysoft-50/60 p-3 rounded-2xl border border-skysoft-100">
+            <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+            <span>AKPK // 2MIA // R&amp;R <span class="text-skysoft-600 font-semibold">(add gtor)</span></span>
+          </li>
+          <li class="flex items-start gap-2.5 bg-skysoft-50/60 p-3 rounded-2xl border border-skysoft-100">
+            <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+            <span>Min income 1.5K</span>
+          </li>
+          <li class="flex items-start gap-2.5 bg-skysoft-50/60 p-3 rounded-2xl border border-skysoft-100">
+            <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+            <span>No Driving License <span class="text-skysoft-600 font-semibold">(to provide comfort gtor)</span></span>
+          </li>
+          <li class="flex items-start gap-2.5 bg-skysoft-50/60 p-3 rounded-2xl border border-skysoft-100">
+            <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+            <span>Siblings can join income</span>
+          </li>
+          <li class="flex items-start gap-2.5 bg-skysoft-50/60 p-3 rounded-2xl border border-skysoft-100">
+            <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+            <span>Recon full set AP or BUYBACK LETTER</span>
+          </li>
+          <li class="flex items-start gap-2.5 bg-skysoft-50/60 p-3 rounded-2xl border border-skysoft-100">
+            <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+            <span>Grab / Lalamove</span>
+          </li>
+          <li class="flex items-start gap-2.5 bg-skysoft-50/60 p-3 rounded-2xl border border-skysoft-100">
+            <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+            <span>SG employment</span>
+          </li>
+          <li class="flex items-start gap-2.5 bg-skysoft-50/60 p-3 rounded-2xl border border-skysoft-100">
+            <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+            <span>Securities can apply for loan</span>
+          </li>
+          <li class="flex items-start gap-2.5 bg-skysoft-50/60 p-3 rounded-2xl border border-skysoft-100">
+            <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+            <span>Min age 18 yrs old</span>
+          </li>
+          <li class="flex items-start gap-2.5 bg-skysoft-50/60 p-3 rounded-2xl border border-skysoft-100">
+            <span class="text-emerald-600 font-bold mt-0.5">✓</span>
+            <span>Accept Income tax &amp; EPF</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Not Accepted -->
+      <div class="bg-white rounded-3xl border border-rose-200 shadow-sm p-5">
+        <div class="flex items-center gap-2 mb-4">
+          <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-500 border border-rose-200 flex items-center justify-center text-sm font-bold">✕</span>
+          <h2 class="font-display font-extrabold text-slate-800 text-base sm:text-lg">NOT ACCEPTED</h2>
+        </div>
+
+        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm font-medium text-slate-700">
+          <li class="flex items-start gap-2.5 bg-rose-50/60 p-3 rounded-2xl border border-rose-100">
+            <span class="text-rose-500 font-bold mt-0.5">✕</span>
+            <span>Conti / manual / 4x4 / 2 door / hybrid</span>
+          </li>
+          <li class="flex items-start gap-2.5 bg-rose-50/60 p-3 rounded-2xl border border-rose-100">
+            <span class="text-rose-500 font-bold mt-0.5">✕</span>
+            <span>OKU / police / army / offshore</span>
+          </li>
+          <li class="flex items-start gap-2.5 bg-rose-50/60 p-3 rounded-2xl border border-rose-100">
+            <span class="text-rose-500 font-bold mt-0.5">✕</span>
+            <span>Casino / massage parlour (non famous)</span>
+          </li>
+          <li class="flex items-start gap-2.5 bg-rose-50/60 p-3 rounded-2xl border border-rose-100">
+            <span class="text-rose-500 font-bold mt-0.5">✕</span>
+            <span>Blacklist (SAA / legal action / CTOS)</span>
+          </li>
+          <li class="flex items-start gap-2.5 bg-rose-50/60 p-3 rounded-2xl border border-rose-100">
+            <span class="text-rose-500 font-bold mt-0.5">✕</span>
+            <span>No Deductions</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Current Policy -->
+      <div class="bg-white rounded-3xl border border-amber-200 shadow-sm p-5">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center text-sm font-bold">⚠️</span>
+          <h2 class="font-display font-extrabold text-slate-800 text-base sm:text-lg">CURRENT POLICY</h2>
+        </div>
+        <div class="flex items-center gap-2.5 bg-amber-50/70 p-3.5 rounded-2xl border border-amber-100 text-xs sm:text-sm font-bold text-slate-800">
+          <span class="text-rose-500">✕</span>
+          <span>No Self employed</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: SUBMISSION REFERENCE (6 Clean Cards)               -->
+    <!-- ========================================================= -->
+    <section id="tab-reference" class="tab-panel hidden tab-animate space-y-3.5">
+      <div class="bg-white rounded-2xl border border-skysoft-200 px-4 py-3 text-center">
+        <h2 class="font-display font-extrabold text-skysoft-900 text-base">DEALER SUBMISSION REFERENCE</h2>
+        <p class="text-xs text-skysoft-600">Quick guide for special scenarios &amp; required documents</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        <!-- Ref 1 -->
+        <article class="bg-white rounded-3xl border border-skysoft-200 shadow-sm p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="w-7 h-7 rounded-xl bg-skysoft-100 text-skysoft-700 font-display font-extrabold text-xs flex items-center justify-center">1</span>
+              <h3 class="font-display font-extrabold text-skysoft-900 text-sm">HIRER NO DRIVING LICENSE</h3>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-skysoft-600 mb-3">👉 Get a comfort guarantor</p>
+          </div>
+          <div class="bg-skysoft-50 rounded-2xl p-3 border border-skysoft-100 text-xs text-slate-700">
+            <span class="font-bold text-skysoft-900 block mb-0.5">Docs needed:</span>
+            IC &amp; Driving License (Guarantor)
+          </div>
+        </article>
+
+        <!-- Ref 2 -->
+        <article class="bg-white rounded-3xl border border-skysoft-200 shadow-sm p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="w-7 h-7 rounded-xl bg-skysoft-100 text-skysoft-700 font-display font-extrabold text-xs flex items-center justify-center">2</span>
+              <h3 class="font-display font-extrabold text-skysoft-900 text-sm">HIRER INCOME &lt; RM2,000</h3>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-skysoft-600 mb-3">👉 Get income guarantor</p>
+          </div>
+          <div class="space-y-2">
+            <div class="bg-skysoft-50 rounded-2xl p-3 border border-skysoft-100 text-xs text-slate-700">
+              <span class="font-bold text-skysoft-900 block mb-0.5">Docs needed:</span>
+              IC, Driving License, 3 months payslips &amp; 3 months bank statement
+            </div>
+            <div class="bg-skysoft-100/80 rounded-2xl p-2.5 border border-skysoft-200 text-[11px] leading-relaxed text-skysoft-900">
+              <span class="font-bold">💡 Only 2 months payslips?</span> Acceptable, must have <strong>3 months bank statement</strong> no matter what.
+            </div>
+          </div>
+        </article>
+
+        <!-- Ref 3 -->
+        <article class="bg-white rounded-3xl border border-skysoft-200 shadow-sm p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="w-7 h-7 rounded-xl bg-skysoft-100 text-skysoft-700 font-display font-extrabold text-xs flex items-center justify-center">3</span>
+              <h3 class="font-display font-extrabold text-skysoft-900 text-sm">CUSTOMER PENSION</h3>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-skysoft-600 mb-3">👉 Add guarantor if pension slip amount is &lt; RM2,000</p>
+          </div>
+          <div class="bg-skysoft-50 rounded-2xl p-3 border border-skysoft-100 text-xs text-slate-700">
+            <span class="font-bold text-skysoft-900 block mb-0.5">Docs needed:</span>
+            IC, Driving License, 3 months pension slips &amp; 3 months bank statement
+          </div>
+        </article>
+
+        <!-- Ref 4 -->
+        <article class="bg-white rounded-3xl border border-skysoft-200 shadow-sm p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="w-7 h-7 rounded-xl bg-skysoft-100 text-skysoft-700 font-display font-extrabold text-xs flex items-center justify-center">4</span>
+              <h3 class="font-display font-extrabold text-skysoft-900 text-sm">CUSTOMER NO DEDUCTIONS</h3>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-skysoft-600 mb-3">👉 Get income guarantor</p>
+          </div>
+          <div class="bg-skysoft-50 rounded-2xl p-3 border border-skysoft-100 text-xs text-slate-700">
+            <span class="font-bold text-skysoft-900 block mb-0.5">Docs needed:</span>
+            IC, Driving License, 3 months payslips &amp; 3 months bank statement
+          </div>
+        </article>
+
+        <!-- Ref 5 -->
+        <article class="bg-white rounded-3xl border border-skysoft-200 shadow-sm p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="w-7 h-7 rounded-xl bg-skysoft-100 text-skysoft-700 font-display font-extrabold text-xs flex items-center justify-center">5</span>
+              <h3 class="font-display font-extrabold text-skysoft-900 text-sm">CUSTOMER 18 – 21 YEARS OLD</h3>
+            </div>
+            <p class="text-xs font-bold text-slate-700 mb-1">📌 Loan amount capped at RM30k</p>
+            <p class="text-xs sm:text-sm font-semibold text-skysoft-600 mb-3">👉 Higher loan amount: Add income guarantor</p>
+          </div>
+          <div class="bg-skysoft-50 rounded-2xl p-3 border border-skysoft-100 text-xs text-slate-700">
+            <span class="font-bold text-skysoft-900 block mb-0.5">Docs needed:</span>
+            IC, Driving License, 3 months payslips &amp; 3 months bank statement
+          </div>
+        </article>
+
+        <!-- Ref 6 -->
+        <article class="bg-white rounded-3xl border border-skysoft-200 shadow-sm p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-2.5">
+              <span class="w-7 h-7 rounded-xl bg-skysoft-100 text-skysoft-700 font-display font-extrabold text-xs flex items-center justify-center">6</span>
+              <h3 class="font-display font-extrabold text-skysoft-900 text-sm">CUSTOMER GRAB / LALAMOVE</h3>
+            </div>
+            <p class="text-xs sm:text-sm font-semibold text-skysoft-600 mb-3">👉 Add income guarantor</p>
+          </div>
+          <div class="bg-skysoft-50 rounded-2xl p-3 border border-skysoft-100 text-xs text-slate-700">
+            <span class="font-bold text-skysoft-900 block mb-0.5">Docs needed:</span>
+            IC, Driving License, 3 months Grab slips, 3 months bank statement &amp; Grab / Lalamove profile
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: DISBURSEMENT CHECKLIST (Interactive)               -->
+    <!-- ========================================================= -->
+    <section id="tab-checklist" class="tab-panel hidden tab-animate">
+      <div class="bg-white rounded-3xl border border-skysoft-200 shadow-sm overflow-hidden">
+        <div class="bg-skysoft-100/80 px-5 py-4 border-b border-skysoft-200 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-display font-extrabold text-skysoft-900 text-base sm:text-lg">DISBURSEMENT CHECKLIST</h2>
+            <p class="text-xs text-skysoft-700">Tap items as you prepare your file (<span id="checklist-counter" class="font-bold">0/12</span> ready)</p>
+          </div>
+          <button
+            type="button"
+            onclick="resetChecklist()"
+            class="bg-white hover:bg-skysoft-50 active:scale-[0.98] text-skysoft-700 border border-skysoft-200 text-xs font-bold px-3.5 py-2 rounded-xl shadow-2xs transition"
+          >
+            Reset Checklist
+          </button>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-1.5 bg-skysoft-50">
+          <div id="checklist-progress" class="h-full bg-skysoft-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Interactive Items Container -->
+        <div id="checklist-items" class="p-4 sm:p-5 space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-8 text-center">
+      <div class="inline-flex items-center gap-2 bg-white px-4 py-2.5 rounded-full border border-skysoft-200 shadow-2xs text-xs font-bold text-skysoft-800">
+        <span>🚗💙</span>
+        <span>Let's Close More Cases Together! &bull; Genie Financing</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast Notification for Copy & Reset Actions -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 translate-y-2"
+  >
+    <div class="bg-skysoft-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
+      <span>✅</span>
+      <span id="toast-message">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <script>
+    // Disbursement checklist data
+    const checklistData = [
+      "Invoice original",
+      "VOC copy OR JPJ search RM150",
+      "Roadtax",
+      "Insurance cover note",
+      "B5 & B7 with hirer sign",
+      "LOU",
+      "Hirer & gtor IC, license copy",
+      "Delivery order",
+      "Signing photo (hirer and gtor)",
+      "Delivery photo (show car plate no & hirer face)",
+      "Thumbprint / biometric",
+      "AP K1 & K69 (for used recond)"
+    ];
+
+    const STORAGE_KEY = "genie_financing_disbursement_v1";
+    let checkedState = new Array(checklistData.length).fill(false);
+
+    // Load saved checklist state safely
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length === checklistData.length) {
+          checkedState = parsed;
+        }
+      }
+    } catch (e) {
+      // Ignore storage restrictions in private browsing
+    }
+
+    // Tab switching logic
+    function switchTab(tabName) {
+      const panels = document.querySelectorAll(".tab-panel");
+      panels.forEach((panel) => {
+        if (panel.id === `tab-${tabName}`) {
+          panel.classList.remove("hidden");
+        } else {
+          panel.classList.add("hidden");
+        }
+      });
+
+      const buttons = document.querySelectorAll(".tab-btn");
+      buttons.forEach((btn) => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.setAttribute("aria-selected", isActive ? "true" : "false");
+        if (isActive) {
+          btn.classList.remove("text-skysoft-800", "hover:bg-skysoft-50");
+          btn.classList.add("bg-skysoft-500", "text-white", "shadow-sm");
+        } else {
+          btn.classList.remove("bg-skysoft-500", "text-white", "shadow-sm");
+          btn.classList.add("text-skysoft-800", "hover:bg-skysoft-50");
+        }
+      });
+    }
+
+    // Render interactive checklist items
+    function renderChecklist() {
+      const container = document.getElementById("checklist-items");
+      container.innerHTML = "";
+
+      checklistData.forEach((label, index) => {
+        const isChecked = checkedState[index];
+        const row = document.createElement("button");
+        row.type = "button";
+        row.onclick = () => toggleChecklistItem(index);
+        row.className = `w-full text-left flex items-center gap-3 p-3.5 rounded-2xl border transition-all duration-150 ${
+          isChecked
+            ? "bg-skysoft-50/90 border-skysoft-300 text-slate-400"
+            : "bg-white hover:bg-skysoft-50/50 border-skysoft-100 text-slate-800"
+        }`;
+
+        row.innerHTML = `
+          <span class="shrink-0 w-6 h-6 rounded-lg flex items-center justify-center border transition-colors ${
+            isChecked
+              ? "bg-skysoft-500 border-skysoft-500 text-white"
+              : "bg-white border-skysoft-300 text-transparent"
+          }">
+            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </span>
+          <span class="text-xs sm:text-sm font-semibold ${isChecked ? "line-through" : ""}">
+            <span class="text-skysoft-600 font-bold mr-1">${index + 1}.</span>${label}
+          </span>
+        `;
+
+        container.appendChild(row);
+      });
+
+      const completedCount = checkedState.filter(Boolean).length;
+      document.getElementById("checklist-counter").textContent = `${completedCount}/${checklistData.length}`;
+      const pct = Math.round((completedCount / checklistData.length) * 100);
+      document.getElementById("checklist-progress").style.width = `${pct}%`;
+    }
+
+    function toggleChecklistItem(index) {
+      checkedState[index] = !checkedState[index];
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedState));
+      } catch (e) {}
+      renderChecklist();
+    }
+
+    function resetChecklist() {
+      checkedState = new Array(checklistData.length).fill(false);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(checkedState));
+      } catch (e) {}
+      renderChecklist();
+      showToast("Checklist reset!");
+    }
+
+    // Copy to clipboard using reliable textarea fallback for iframe compatibility
+    function copyText(text, successMsg) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-9999px";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+
+      try {
+        document.execCommand("copy");
+        showToast(successMsg || "Copied!");
+      } catch (err) {
+        showToast("Unable to copy automatically.");
+      }
+
+      document.body.removeChild(textArea);
+    }
+
+    // Toast feedback helper
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-message");
+      toastMsg.textContent = message;
+
+      toast.classList.remove("opacity-0", "translate-y-2");
+      toast.classList.add("opacity-100", "translate-y-0");
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "translate-y-2");
+      }, 2200);
+    }
+
+    // Initialize checklist on page load
+    window.addEventListener("DOMContentLoaded", () => {
+      renderChecklist();
+    });
+  </script>
+</body>
+</html>
