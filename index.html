@@ -4,19 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Genie Financing — Dealer Quick Hub</title>
-  <!-- Load Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Load Plus Jakarta Sans & Nunito Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            display: ['"Nunito"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Nunito"', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
             skysoft: {
@@ -35,86 +33,87 @@
     };
   </script>
   <style>
-    /* Smooth subtle scroll & custom scrollbar hiding for mobile pill bar */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes popIn {
       0% { opacity: 0; transform: translateY(6px); }
       100% { opacity: 1; transform: translateY(0); }
     }
-    .tab-animate {
-      animation: popIn 0.25s ease-out forwards;
+    .tab-animate { animation: popIn 0.22s ease-out forwards; }
+
+    /* Print styling when previewing a form */
+    @media print {
+      body * { visibility: hidden; }
+      #form-preview-printable, #form-preview-printable * { visibility: visible; }
+      #form-preview-printable {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        box-shadow: none;
+      }
     }
   </style>
 </head>
 <body class="bg-gradient-to-b from-skysoft-100 via-skysoft-50 to-white min-h-screen text-slate-700 antialiased selection:bg-skysoft-200 selection:text-skysoft-900">
 
   <!-- Main Centered Mobile-First Container -->
-  <div class="max-w-[680px] mx-auto px-4 pt-5 pb-12">
+  <div class="max-w-[700px] mx-auto px-4 pt-5 pb-14">
 
-    <!-- Cute Bunting & Header Card -->
+    <!-- Cute Blue & White Bunting Header Card -->
     <header class="relative bg-white rounded-3xl border border-skysoft-200 shadow-sm overflow-hidden mb-5">
-      <!-- Decorative Pastel Bunting SVG Top Bar -->
       <div class="w-full overflow-hidden leading-none">
-        <svg viewBox="0 0 680 34" class="w-full h-7" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0,0 L48,0 L24,26 Z" fill="#BCE0FD" />
-          <path d="M48,0 L96,0 L72,22 Z" fill="#E3F2FD" />
-          <path d="M96,0 L144,0 L120,26 Z" fill="#93CEFB" />
-          <path d="M144,0 L192,0 L168,20 Z" fill="#D7ECFE" />
-          <path d="M192,0 L240,0 L216,25 Z" fill="#BCE0FD" />
-          <path d="M440,0 L488,0 L464,25 Z" fill="#BCE0FD" />
-          <path d="M488,0 L536,0 L512,20 Z" fill="#D7ECFE" />
-          <path d="M536,0 L584,0 L560,26 Z" fill="#93CEFB" />
-          <path d="M584,0 L632,0 L608,22 Z" fill="#E3F2FD" />
-          <path d="M632,0 L680,0 L656,26 Z" fill="#BCE0FD" />
+        <svg viewBox="0 0 700 34" class="w-full h-7" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,0 L50,0 L25,26 Z" fill="#BCE0FD" />
+          <path d="M50,0 L100,0 L75,22 Z" fill="#E3F2FD" />
+          <path d="M100,0 L150,0 L125,26 Z" fill="#93CEFB" />
+          <path d="M150,0 L200,0 L175,20 Z" fill="#D7ECFE" />
+          <path d="M200,0 L250,0 L225,25 Z" fill="#BCE0FD" />
+          <path d="M450,0 L500,0 L475,25 Z" fill="#BCE0FD" />
+          <path d="M500,0 L550,0 L525,20 Z" fill="#D7ECFE" />
+          <path d="M550,0 L600,0 L575,26 Z" fill="#93CEFB" />
+          <path d="M600,0 L650,0 L625,22 Z" fill="#E3F2FD" />
+          <path d="M650,0 L700,0 L675,26 Z" fill="#BCE0FD" />
         </svg>
       </div>
 
       <div class="px-5 pt-2 pb-6 text-center">
-        <!-- Cute Minimalist Car Mascot Badge -->
+        <!-- Cute Chibi Car Mascot Badge -->
         <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-skysoft-100 border border-skysoft-200 mb-3 shadow-inner">
-          <svg class="w-10 h-10 text-skysoft-600" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Cute Chibi Car -->
+          <svg class="w-10 h-10" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M14 34L19 21C20.5 17.5 23.5 16 27 16H37C40.5 16 43.5 17.5 45 21L50 34" fill="#93CEFB" stroke="#16467A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
             <rect x="8" y="31" width="48" height="17" rx="8.5" fill="#E3F2FD" stroke="#16467A" stroke-width="3"/>
-            <!-- Windshield -->
             <path d="M21 23H43L46 31H18L21 23Z" fill="#FFFFFF" stroke="#16467A" stroke-width="2.5" stroke-linejoin="round"/>
-            <!-- Cute Eyes & Smile -->
             <circle cx="20" cy="39" r="2.2" fill="#16467A"/>
             <circle cx="44" cy="39" r="2.2" fill="#16467A"/>
             <path d="M29 40.5C30.5 42 33.5 42 35 40.5" stroke="#16467A" stroke-width="2.2" stroke-linecap="round"/>
-            <!-- Wheels -->
             <rect x="13" y="48" width="9" height="6" rx="3" fill="#16467A"/>
             <rect x="42" y="48" width="9" height="6" rx="3" fill="#16467A"/>
-            <!-- Sparkle -->
             <path d="M55 14L56.5 17.5L60 19L56.5 20.5L55 24L53.5 20.5L50 19L53.5 17.5L55 14Z" fill="#38BDF8"/>
           </svg>
         </div>
 
         <h1 class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-skysoft-900">
-          GENIE FINANCING — DEALER QUICK HUB
+          Genie Financing — Dealer Quick Hub
         </h1>
         <p class="mt-1.5 text-xs sm:text-sm font-medium text-skysoft-600 bg-skysoft-50 inline-block px-3.5 py-1 rounded-full border border-skysoft-100">
-          Fast Process &bull; Easy Submissions &bull; All Links &amp; Guides in One Place
+          Quick Links, Forms &amp; Guidelines for Valued Dealers
         </p>
       </div>
     </header>
 
-    <!-- Top Navigation Pill Tabs -->
-    <nav aria-label="Dealer Guide Sections" class="sticky top-2 z-30 mb-5 bg-white/90 backdrop-blur-md p-1.5 rounded-2xl border border-skysoft-200 shadow-sm">
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5" role="tablist">
+    <!-- 5 Navigation Tabs (Scrollable on Mobile) -->
+    <nav aria-label="Dealer Guide Sections" class="sticky top-2 z-30 mb-5 bg-white/95 backdrop-blur-md p-1.5 rounded-2xl border border-skysoft-200 shadow-sm">
+      <div class="flex sm:grid sm:grid-cols-5 gap-1.5 overflow-x-auto no-scrollbar" role="tablist">
         <button
           type="button"
           role="tab"
           aria-selected="true"
           data-tab="links"
           onclick="switchTab('links')"
-          class="tab-btn px-2.5 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-200 bg-skysoft-500 text-white shadow-sm flex items-center justify-center gap-1.5"
+          class="tab-btn shrink-0 px-3 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 bg-skysoft-500 text-white shadow-sm flex items-center justify-center gap-1.5"
         >
           <span>🔗</span>
           <span>Links &amp; Portals</span>
@@ -126,9 +125,9 @@
           aria-selected="false"
           data-tab="forms"
           onclick="switchTab('forms')"
-          class="tab-btn px-2.5 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-200 text-skysoft-800 hover:bg-skysoft-50 flex items-center justify-center gap-1.5"
+          class="tab-btn shrink-0 px-3 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 text-skysoft-800 hover:bg-skysoft-50 flex items-center justify-center gap-1.5"
         >
-          <span>📂</span>
+          <span>📄</span>
           <span>Forms</span>
         </button>
 
@@ -138,7 +137,7 @@
           aria-selected="false"
           data-tab="guidelines"
           onclick="switchTab('guidelines')"
-          class="tab-btn px-2.5 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-200 text-skysoft-800 hover:bg-skysoft-50 flex items-center justify-center gap-1.5"
+          class="tab-btn shrink-0 px-3 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 text-skysoft-800 hover:bg-skysoft-50 flex items-center justify-center gap-1.5"
         >
           <span>✨</span>
           <span>Loan Guidelines</span>
@@ -150,7 +149,7 @@
           aria-selected="false"
           data-tab="reference"
           onclick="switchTab('reference')"
-          class="tab-btn px-2.5 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-200 text-skysoft-800 hover:bg-skysoft-50 flex items-center justify-center gap-1.5"
+          class="tab-btn shrink-0 px-3 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 text-skysoft-800 hover:bg-skysoft-50 flex items-center justify-center gap-1.5"
         >
           <span>📋</span>
           <span>Submission Ref</span>
@@ -162,33 +161,326 @@
           aria-selected="false"
           data-tab="checklist"
           onclick="switchTab('checklist')"
-          class="col-span-2 sm:col-span-1 tab-btn px-2.5 py-2.5 rounded-xl text-xs sm:text-[13px] font-bold transition-all duration-200 text-skysoft-800 hover:bg-skysoft-50 flex items-center justify-center gap-1.5"
+          class="tab-btn shrink-0 px-3 py-2.5 rounded-xl text-xs font-bold transition-all duration-200 text-skysoft-800 hover:bg-skysoft-50 flex items-center justify-center gap-1.5"
         >
           <span>✅</span>
-          <span>Disbursement</span>
+          <span>Checklist</span>
         </button>
       </div>
     </nav>
 
     <!-- ========================================================= -->
-    <!-- TAB 2: FORMS (Downloadable & Printable Templates)         -->
+    <!-- TAB 1: LINKS & PORTALS (Default Active)                   -->
+    <!-- ========================================================= -->
+    <main id="tab-links" class="tab-panel tab-animate space-y-4">
+
+      <!-- Person-in-Charge WhatsApp Contact Card (Clean White Design) -->
+      <section class="bg-white rounded-3xl border border-skysoft-200 shadow-sm overflow-hidden">
+        <div class="bg-skysoft-100/80 px-5 py-3 border-b border-skysoft-200 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="font-display font-extrabold text-skysoft-900 text-xs sm:text-sm uppercase tracking-wider">Person In Charge (PIC)</span>
+          </div>
+          <span class="text-[11px] font-bold text-skysoft-700 bg-white px-2.5 py-0.5 rounded-full border border-skysoft-200">
+            Genie Financing
+          </span>
+        </div>
+
+        <div class="p-5">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-skysoft-50 border border-skysoft-200 flex items-center justify-center text-skysoft-600 font-display font-extrabold text-lg shrink-0">
+                JW
+              </div>
+              <div>
+                <h2 class="font-display font-extrabold text-skysoft-900 text-base sm:text-lg leading-tight">
+                  Josephine Wong
+                </h2>
+                <p class="text-xs font-semibold text-skysoft-600">Business Executive</p>
+                <p class="text-sm font-bold text-slate-700 mt-0.5 tracking-wide">012-908 2712</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <a
+              href="https://wa.me/60129082712"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 active:scale-[0.99] text-white font-bold text-sm px-4 py-3 rounded-2xl shadow-sm transition"
+            >
+              <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.331 4.986L2 22l5.188-1.361a9.93 9.93 0 004.843 1.258h.004c5.515 0 9.969-4.453 9.969-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0012.031 2zm5.822 14.287c-.246.693-1.434 1.326-1.988 1.409-.513.077-1.163.109-1.877-.118-.434-.138-.991-.322-1.705-.63-3.001-1.295-4.961-4.324-5.111-4.524-.15-.2-1.221-1.625-1.221-3.1 0-1.475.773-2.201 1.047-2.501.275-.3.6-.375.8-.375.2 0 .4.002.575.011.184.009.431-.07.674.514.25.6.85 2.075.925 2.225.075.15.125.325.025.525-.1.2-.15.325-.3.5-.15.175-.315.39-.45.525-.15.15-.306.312-.131.612.175.3.778 1.284 1.671 2.08 1.148 1.023 2.116 1.34 2.416 1.49.3.15.475.125.65-.075.175-.2.75-.875.95-1.175.2-.3.4-.25.675-.15.275.1 1.75.825 2.05.975.3.15.5.225.575.35.075.125.075.725-.171 1.418z" />
+              </svg>
+              <span>WhatsApp Josephine</span>
+            </a>
+
+            <button
+              type="button"
+              onclick="copyText('012-908 2712', 'Josephine\'s number copied!')"
+              class="inline-flex items-center justify-center gap-1.5 bg-skysoft-50 hover:bg-skysoft-100 active:scale-[0.99] text-skysoft-800 border border-skysoft-200 font-bold text-xs sm:text-sm px-4 py-3 rounded-2xl transition"
+            >
+              <svg class="w-4 h-4 text-skysoft-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+              </svg>
+              <span>Copy Number</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 1: Submit New Case -->
+      <section class="bg-white rounded-3xl border border-skysoft-200 shadow-sm overflow-hidden">
+        <div class="bg-skysoft-100/80 px-5 py-3 border-b border-skysoft-200 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-xl bg-white text-skysoft-600 font-display font-extrabold text-sm flex items-center justify-center border border-skysoft-200">1</span>
+            <h2 class="font-display font-extrabold text-skysoft-900 text-base">1. Submit New Case</h2>
+          </div>
+          <svg class="w-6 h-6 text-skysoft-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="12" rx="2" />
+            <path d="M2 20h20" stroke-linecap="round" />
+          </svg>
+        </div>
+
+        <div class="p-5">
+          <p class="text-sm font-semibold text-slate-700 mb-1">Submit Case Portal</p>
+          <p class="text-xs text-skysoft-600 font-mono break-all bg-skysoft-50 px-3 py-2 rounded-xl border border-skysoft-100 mb-4">
+            https://loms.geniefintech.com
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <a
+              href="https://loms.geniefintech.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-skysoft-500 hover:bg-skysoft-600 active:scale-[0.99] text-white font-bold text-sm px-4 py-3 rounded-2xl shadow-sm transition"
+            >
+              <span>Open Portal</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              onclick="copyText('https://loms.geniefintech.com', 'LOMS Portal link copied!')"
+              class="inline-flex items-center justify-center gap-1.5 bg-skysoft-50 hover:bg-skysoft-100 active:scale-[0.99] text-skysoft-800 border border-skysoft-200 font-bold text-xs sm:text-sm px-4 py-3 rounded-2xl transition"
+            >
+              <svg class="w-4 h-4 text-skysoft-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+              </svg>
+              <span>Copy Link</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 2: Dealer Submission Tracking Form -->
+      <section class="bg-white rounded-3xl border border-skysoft-200 shadow-sm overflow-hidden">
+        <div class="bg-skysoft-100/80 px-5 py-3 border-b border-skysoft-200 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-xl bg-white text-skysoft-600 font-display font-extrabold text-sm flex items-center justify-center border border-skysoft-200">2</span>
+            <h2 class="font-display font-extrabold text-skysoft-900 text-base">2. Dealer Submission Tracking Form</h2>
+          </div>
+          <svg class="w-6 h-6 text-skysoft-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+          </svg>
+        </div>
+
+        <div class="p-5">
+          <p class="text-sm font-semibold text-slate-700 mb-1">Google Form — Dealer Submission Tracking</p>
+          <p class="text-xs text-skysoft-600 font-mono break-all bg-skysoft-50 px-3 py-2 rounded-xl border border-skysoft-100 mb-4">
+            https://docs.google.com/forms/d/e/1FAIpQLScdUjY3_xT6FJ0SxJo_0hEV979Fi-If2jv-Fpp9SBer_Nijyg/viewform
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <a
+              href="https://docs.google.com/forms/d/e/1FAIpQLScdUjY3_xT6FJ0SxJo_0hEV979Fi-If2jv-Fpp9SBer_Nijyg/viewform"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-skysoft-500 hover:bg-skysoft-600 active:scale-[0.99] text-white font-bold text-sm px-4 py-3 rounded-2xl shadow-sm transition"
+            >
+              <span>Open Form</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              onclick="copyText('https://docs.google.com/forms/d/e/1FAIpQLScdUjY3_xT6FJ0SxJo_0hEV979Fi-If2jv-Fpp9SBer_Nijyg/viewform', 'Tracking Form link copied!')"
+              class="inline-flex items-center justify-center gap-1.5 bg-skysoft-50 hover:bg-skysoft-100 active:scale-[0.99] text-skysoft-800 border border-skysoft-200 font-bold text-xs sm:text-sm px-4 py-3 rounded-2xl transition"
+            >
+              <svg class="w-4 h-4 text-skysoft-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+              </svg>
+              <span>Copy Link</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 3: Agreement & INS Quotation -->
+      <section class="bg-white rounded-3xl border border-skysoft-200 shadow-sm overflow-hidden">
+        <div class="bg-skysoft-100/80 px-5 py-3 border-b border-skysoft-200 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-xl bg-white text-skysoft-600 font-display font-extrabold text-sm flex items-center justify-center border border-skysoft-200">3</span>
+            <h2 class="font-display font-extrabold text-skysoft-900 text-base">3. Agreement &amp; INS Quotation</h2>
+          </div>
+          <svg class="w-6 h-6 text-skysoft-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+
+        <div class="p-5">
+          <p class="text-sm font-semibold text-slate-700 mb-1">Request for Agreement &amp; Insurance Quotation</p>
+          <p class="text-xs text-skysoft-600 font-mono break-all bg-skysoft-50 px-3 py-2 rounded-xl border border-skysoft-100 mb-4">
+            https://carrogroup.larksuite.com/share/base/form/shrusyH6cegCgTQmcgXEJBQpUN6
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <a
+              href="https://carrogroup.larksuite.com/share/base/form/shrusyH6cegCgTQmcgXEJBQpUN6"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-skysoft-500 hover:bg-skysoft-600 active:scale-[0.99] text-white font-bold text-sm px-4 py-3 rounded-2xl shadow-sm transition"
+            >
+              <span>Open Form</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              onclick="copyText('https://carrogroup.larksuite.com/share/base/form/shrusyH6cegCgTQmcgXEJBQpUN6', 'Agreement & INS form link copied!')"
+              class="inline-flex items-center justify-center gap-1.5 bg-skysoft-50 hover:bg-skysoft-100 active:scale-[0.99] text-skysoft-800 border border-skysoft-200 font-bold text-xs sm:text-sm px-4 py-3 rounded-2xl transition"
+            >
+              <svg class="w-4 h-4 text-skysoft-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+              </svg>
+              <span>Copy Link</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Card 4: Ehak & Online Insurance -->
+      <section class="bg-white rounded-3xl border border-skysoft-200 shadow-sm overflow-hidden">
+        <div class="bg-skysoft-100/80 px-5 py-3 border-b border-skysoft-200 flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-xl bg-white text-skysoft-600 font-display font-extrabold text-sm flex items-center justify-center border border-skysoft-200">4</span>
+            <h2 class="font-display font-extrabold text-skysoft-900 text-base">4. Ehak &amp; Online Insurance</h2>
+          </div>
+          <svg class="w-6 h-6 text-skysoft-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+        </div>
+
+        <div class="p-5 space-y-4">
+          <p class="text-sm font-semibold text-slate-700">Request Ehak &amp; Online Insurance via Email</p>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2 bg-skysoft-50 px-3.5 py-2.5 rounded-2xl border border-skysoft-100">
+              <div class="min-w-0">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-skysoft-600 block">To</span>
+                <span class="text-xs sm:text-sm font-semibold text-skysoft-900 break-all">ehak@geniefinancing.com</span>
+              </div>
+              <button
+                type="button"
+                onclick="copyText('ehak@geniefinancing.com', 'Copied ehak@geniefinancing.com')"
+                class="shrink-0 bg-white hover:bg-skysoft-100 text-skysoft-700 border border-skysoft-200 text-xs font-bold px-3 py-2 rounded-xl transition"
+              >
+                Copy
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-2 bg-skysoft-50 px-3.5 py-2.5 rounded-2xl border border-skysoft-100">
+              <div class="min-w-0">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-skysoft-600 block">CC</span>
+                <span class="text-xs sm:text-sm font-semibold text-skysoft-900 break-all">josephine.wong@geniefinancing.com</span>
+              </div>
+              <button
+                type="button"
+                onclick="copyText('josephine.wong@geniefinancing.com', 'Copied josephine.wong@geniefinancing.com')"
+                class="shrink-0 bg-white hover:bg-skysoft-100 text-skysoft-700 border border-skysoft-200 text-xs font-bold px-3 py-2 rounded-xl transition"
+              >
+                Copy
+              </button>
+            </div>
+          </div>
+
+          <div class="bg-skysoft-100/70 border border-skysoft-200 rounded-2xl p-4">
+            <div class="flex items-center gap-2 text-skysoft-900 font-display font-extrabold text-xs sm:text-sm mb-2">
+              <span>📎</span>
+              <span>Attach Documents Needed:</span>
+            </div>
+            <ul class="space-y-1.5 text-xs sm:text-sm font-semibold text-skysoft-800 pl-1">
+              <li class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-white text-skysoft-600 text-xs font-bold flex items-center justify-center border border-skysoft-200">1</span>
+                <span>INS Quotation</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-white text-skysoft-600 text-xs font-bold flex items-center justify-center border border-skysoft-200">2</span>
+                <span>VOC</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2.5">
+            <a
+              href="mailto:ehak@geniefinancing.com?cc=josephine.wong@geniefinancing.com&subject=Request%20Ehak%20%26%20Online%20Insurance"
+              class="flex-1 inline-flex items-center justify-center gap-2 bg-skysoft-500 hover:bg-skysoft-600 active:scale-[0.99] text-white font-bold text-sm px-4 py-3.5 rounded-2xl shadow-sm transition"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span>Send Email Now</span>
+            </a>
+
+            <button
+              type="button"
+              onclick="copyText('To: ehak@geniefinancing.com | CC: josephine.wong@geniefinancing.com', 'Both email addresses copied!')"
+              class="inline-flex items-center justify-center gap-1.5 bg-skysoft-50 hover:bg-skysoft-100 active:scale-[0.99] text-skysoft-800 border border-skysoft-200 font-bold text-xs sm:text-sm px-4 py-3.5 rounded-2xl transition"
+            >
+              <svg class="w-4 h-4 text-skysoft-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+              </svg>
+              <span>Copy Emails</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: FORMS (3 Downloadable & Printable Form Cards)      -->
     <!-- ========================================================= -->
     <section id="tab-forms" class="tab-panel hidden tab-animate space-y-4">
+      <div class="bg-white rounded-2xl border border-skysoft-200 px-4 py-3 text-center">
+        <h2 class="font-display font-extrabold text-skysoft-900 text-base">DOWNLOADABLE DEALER &amp; CUSTOMER FORMS</h2>
+        <p class="text-xs text-skysoft-600">Download editable Word (.doc) copies or open printable previews</p>
+      </div>
 
       <!-- Form 1: Dealer Panel Application Form -->
       <article class="bg-white rounded-3xl border border-skysoft-200 shadow-sm overflow-hidden">
         <div class="bg-skysoft-100/80 px-5 py-3 border-b border-skysoft-200 flex items-center justify-between">
           <div class="flex items-center gap-2.5">
-            <span class="w-7 h-7 rounded-xl bg-white text-skysoft-600 font-display font-extrabold text-sm flex items-center justify-center border border-skysoft-200 shadow-xs">1</span>
-            <h2 class="font-display font-extrabold text-skysoft-900 text-base">DEALER PANEL APPLICATION FORM</h2>
+            <span class="w-7 h-7 rounded-xl bg-white text-skysoft-600 font-display font-extrabold text-sm flex items-center justify-center border border-skysoft-200">1</span>
+            <h3 class="font-display font-extrabold text-skysoft-900 text-base">Dealer Panel Application Form</h3>
           </div>
-          <span class="text-[11px] font-bold bg-white text-skysoft-700 px-2.5 py-1 rounded-full border border-skysoft-200">Panel Onboarding</span>
+          <span class="text-[11px] font-bold bg-white text-skysoft-700 border border-skysoft-200 px-2.5 py-0.5 rounded-full">GFS Panel</span>
         </div>
 
-        <div class="p-5">
-          <div class="bg-skysoft-50 border border-skysoft-100 rounded-2xl p-3.5 mb-4">
-            <p class="text-xs font-extrabold uppercase tracking-wide text-skysoft-900 mb-2">Documents needed:</p>
-            <ol class="space-y-1 text-xs sm:text-sm font-medium text-slate-700 list-decimal list-inside">
+        <div class="p-5 space-y-4">
+          <div class="bg-skysoft-50 border border-skysoft-100 rounded-2xl p-4">
+            <p class="font-display font-extrabold text-skysoft-900 text-xs sm:text-sm mb-2">Documents needed:</p>
+            <ol class="space-y-1.5 text-xs sm:text-sm font-medium text-slate-700 list-decimal list-inside">
               <li>Latest SSM full set</li>
               <li>Latest 1 month bank statement</li>
               <li>Director IC front and back</li>
@@ -201,22 +493,23 @@
           <div class="flex flex-col sm:flex-row gap-2.5">
             <button
               type="button"
-              onclick="downloadFormDoc('dealer_panel')"
+              onclick="downloadFormDoc('dealer-panel')"
               class="flex-1 inline-flex items-center justify-center gap-2 bg-skysoft-500 hover:bg-skysoft-600 active:scale-[0.99] text-white font-bold text-sm px-4 py-3 rounded-2xl shadow-sm transition"
             >
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
               </svg>
               <span>Download Form (.doc)</span>
             </button>
 
             <button
               type="button"
-              onclick="previewForm('dealer_panel')"
+              onclick="openFormPreview('dealer-panel')"
               class="inline-flex items-center justify-center gap-1.5 bg-skysoft-50 hover:bg-skysoft-100 active:scale-[0.99] text-skysoft-800 border border-skysoft-200 font-bold text-xs sm:text-sm px-4 py-3 rounded-2xl transition"
             >
               <svg class="w-4 h-4 text-skysoft-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
               </svg>
               <span>Preview / Print</span>
             </button>
@@ -228,36 +521,37 @@
       <article class="bg-white rounded-3xl border border-skysoft-200 shadow-sm overflow-hidden">
         <div class="bg-skysoft-100/80 px-5 py-3 border-b border-skysoft-200 flex items-center justify-between">
           <div class="flex items-center gap-2.5">
-            <span class="w-7 h-7 rounded-xl bg-white text-skysoft-600 font-display font-extrabold text-sm flex items-center justify-center border border-skysoft-200 shadow-xs">2</span>
-            <h2 class="font-display font-extrabold text-skysoft-900 text-base">APPLICATION FORM</h2>
+            <span class="w-7 h-7 rounded-xl bg-white text-skysoft-600 font-display font-extrabold text-sm flex items-center justify-center border border-skysoft-200">2</span>
+            <h3 class="font-display font-extrabold text-skysoft-900 text-base">Application Form</h3>
           </div>
-          <span class="text-[11px] font-bold bg-white text-skysoft-700 px-2.5 py-1 rounded-full border border-skysoft-200">HP + Consent</span>
+          <span class="text-[11px] font-bold bg-white text-skysoft-700 border border-skysoft-200 px-2.5 py-0.5 rounded-full">HP + Consent</span>
         </div>
 
-        <div class="p-5">
-          <p class="text-xs sm:text-sm font-semibold text-slate-700 mb-4">
+        <div class="p-5 space-y-4">
+          <p class="text-xs sm:text-sm font-semibold text-slate-700 bg-skysoft-50 border border-skysoft-100 rounded-2xl p-4">
             Customer Application Form &amp; Consent form
           </p>
 
           <div class="flex flex-col sm:flex-row gap-2.5">
             <button
               type="button"
-              onclick="downloadFormDoc('hp_application')"
+              onclick="downloadFormDoc('hp-application')"
               class="flex-1 inline-flex items-center justify-center gap-2 bg-skysoft-500 hover:bg-skysoft-600 active:scale-[0.99] text-white font-bold text-sm px-4 py-3 rounded-2xl shadow-sm transition"
             >
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
               </svg>
               <span>Download Form (.doc)</span>
             </button>
 
             <button
               type="button"
-              onclick="previewForm('hp_application')"
+              onclick="openFormPreview('hp-application')"
               class="inline-flex items-center justify-center gap-1.5 bg-skysoft-50 hover:bg-skysoft-100 active:scale-[0.99] text-skysoft-800 border border-skysoft-200 font-bold text-xs sm:text-sm px-4 py-3 rounded-2xl transition"
             >
               <svg class="w-4 h-4 text-skysoft-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
               </svg>
               <span>Preview / Print</span>
             </button>
@@ -265,50 +559,43 @@
         </div>
       </article>
 
-      <!-- Form 3: Buyback Letter & Indemnity Letter (Remark: For Used Recond) -->
+      <!-- Form 3: Buyback & Indemnity Letter -->
       <article class="bg-white rounded-3xl border border-skysoft-200 shadow-sm overflow-hidden">
         <div class="bg-skysoft-100/80 px-5 py-3 border-b border-skysoft-200 flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
-            <span class="w-7 h-7 rounded-xl bg-white text-skysoft-600 font-display font-extrabold text-sm flex items-center justify-center border border-skysoft-200 shadow-xs">3</span>
-            <h3 class="font-display font-extrabold text-skysoft-900 text-sm sm:text-base">BUYBACK &amp; INDEMNITY LETTER</h3>
+            <span class="w-7 h-7 rounded-xl bg-white text-skysoft-600 font-display font-extrabold text-sm flex items-center justify-center border border-skysoft-200">3</span>
+            <h3 class="font-display font-extrabold text-skysoft-900 text-base">Buyback &amp; Indemnity Letter</h3>
           </div>
-          <!-- Prominent Used Recond Remark Badge -->
-          <span class="inline-flex items-center gap-1 text-[11px] font-extrabold uppercase tracking-wide bg-amber-100 text-amber-900 px-3 py-1 rounded-full border border-amber-300 shadow-2xs">
-            <span>🚘</span>
-            <span>Remark: For Used Recond</span>
+          <span class="text-[11px] font-extrabold bg-amber-100 text-amber-800 border border-amber-300 px-3 py-0.5 rounded-full">
+            Remark: For Used Recond
           </span>
         </div>
 
-        <div class="p-5">
-          <!-- Highlighted Callout Box for Used Recond Remark -->
-          <div class="mb-3.5 bg-amber-50/90 border border-amber-200 rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 text-xs sm:text-sm font-bold text-amber-900">
-            <span class="text-base">📌</span>
-            <span>For Used Recond units when original AP (K1 &amp; JK69) documents are missing / cannot be located.</span>
-          </div>
-
-          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4">
-            Includes both the <strong>Dealer Letter of Undertaking and Indemnity</strong> (on Dealer Letterhead) and the <strong>Hirer Waiver &amp; Undertaking Letter</strong> addressed to GFS Technology Sdn Bhd.
+        <div class="p-5 space-y-4">
+          <p class="text-xs sm:text-sm font-medium text-slate-700 bg-skysoft-50 border border-skysoft-100 rounded-2xl p-4">
+            Letter of Undertaking &amp; Indemnity (Dealer) and Hirer Waiver Letter for missing AP (K1 &amp; JK69) on used reconditioned vehicles.
           </p>
 
           <div class="flex flex-col sm:flex-row gap-2.5">
             <button
               type="button"
-              onclick="downloadForm('buyback_letter')"
+              onclick="downloadFormDoc('buyback-letter')"
               class="flex-1 inline-flex items-center justify-center gap-2 bg-skysoft-500 hover:bg-skysoft-600 active:scale-[0.99] text-white font-bold text-sm px-4 py-3 rounded-2xl shadow-sm transition"
             >
               <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
               </svg>
-              <span>Download Letter (.doc)</span>
+              <span>Download Form (.doc)</span>
             </button>
 
             <button
               type="button"
-              onclick="previewForm('buyback_letter')"
+              onclick="openFormPreview('buyback-letter')"
               class="inline-flex items-center justify-center gap-1.5 bg-skysoft-50 hover:bg-skysoft-100 active:scale-[0.99] text-skysoft-800 border border-skysoft-200 font-bold text-xs sm:text-sm px-4 py-3 rounded-2xl transition"
             >
               <svg class="w-4 h-4 text-skysoft-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
               </svg>
               <span>Preview / Print</span>
             </button>
@@ -326,7 +613,7 @@
       <div class="bg-white rounded-3xl border border-skysoft-200 shadow-sm p-5">
         <div class="flex items-center gap-2 mb-4">
           <span class="w-8 h-8 rounded-xl bg-skysoft-100 text-skysoft-600 flex items-center justify-center text-base">✨</span>
-          <h2 class="font-display font-extrabold text-skysoft-900 text-base sm:text-lg">LOAN KEY PACKAGES</h2>
+          <h2 class="font-display font-extrabold text-skysoft-900 text-base sm:text-lg">Loan Key Packages</h2>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
@@ -357,7 +644,7 @@
       <div class="bg-white rounded-3xl border border-skysoft-200 shadow-sm p-5">
         <div class="flex items-center gap-2 mb-4">
           <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center text-sm font-bold">✔️</span>
-          <h2 class="font-display font-extrabold text-skysoft-900 text-base sm:text-lg">CASES ACCEPTED</h2>
+          <h2 class="font-display font-extrabold text-skysoft-900 text-base sm:text-lg">Cases Accepted</h2>
         </div>
 
         <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm font-medium text-slate-700">
@@ -367,11 +654,11 @@
           </li>
           <li class="flex items-start gap-2.5 bg-skysoft-50/60 p-3 rounded-2xl border border-skysoft-100">
             <span class="text-emerald-600 font-bold mt-0.5">✓</span>
-            <span>Min income 1.5K</span>
+            <span>Min income RM1,500</span>
           </li>
           <li class="flex items-start gap-2.5 bg-skysoft-50/60 p-3 rounded-2xl border border-skysoft-100">
             <span class="text-emerald-600 font-bold mt-0.5">✓</span>
-            <span>No Driving License <span class="text-skysoft-600 font-semibold">(to provide comfort gtor)</span></span>
+            <span>No Driving License <span class="text-skysoft-600 font-semibold">(provide comfort gtor)</span></span>
           </li>
           <li class="flex items-start gap-2.5 bg-skysoft-50/60 p-3 rounded-2xl border border-skysoft-100">
             <span class="text-emerald-600 font-bold mt-0.5">✓</span>
@@ -408,25 +695,29 @@
       <div class="bg-white rounded-3xl border border-rose-200 shadow-sm p-5">
         <div class="flex items-center gap-2 mb-4">
           <span class="w-8 h-8 rounded-xl bg-rose-50 text-rose-500 border border-rose-200 flex items-center justify-center text-sm font-bold">✕</span>
-          <h2 class="font-display font-extrabold text-slate-800 text-base sm:text-lg">NOT ACCEPTED</h2>
+          <h2 class="font-display font-extrabold text-slate-800 text-base sm:text-lg">Not Accepted</h2>
         </div>
 
         <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm font-medium text-slate-700">
           <li class="flex items-start gap-2.5 bg-rose-50/60 p-3 rounded-2xl border border-rose-100">
             <span class="text-rose-500 font-bold mt-0.5">✕</span>
-            <span>Conti / manual / 4x4 / 2 door / hybrid</span>
+            <span>Conti / Manual / 4x4 / 2-door / Hybrid</span>
           </li>
           <li class="flex items-start gap-2.5 bg-rose-50/60 p-3 rounded-2xl border border-rose-100">
             <span class="text-rose-500 font-bold mt-0.5">✕</span>
-            <span>OKU / police / army / offshore</span>
+            <span>OKU / Police / Army / Offshore</span>
           </li>
           <li class="flex items-start gap-2.5 bg-rose-50/60 p-3 rounded-2xl border border-rose-100">
             <span class="text-rose-500 font-bold mt-0.5">✕</span>
-            <span>Casino / massage parlour (non famous)</span>
+            <span>Casino / Massage parlour (non-famous)</span>
           </li>
           <li class="flex items-start gap-2.5 bg-rose-50/60 p-3 rounded-2xl border border-rose-100">
             <span class="text-rose-500 font-bold mt-0.5">✕</span>
-            <span>Blacklist (SAA / legal action / CTOS)</span>
+            <span>Blacklist (SAA / Legal action / CTOS)</span>
+          </li>
+          <li class="flex items-start gap-2.5 bg-rose-50/60 p-3 rounded-2xl border border-rose-100">
+            <span class="text-rose-500 font-bold mt-0.5">✕</span>
+            <span>Self-employed</span>
           </li>
           <li class="flex items-start gap-2.5 bg-rose-50/60 p-3 rounded-2xl border border-rose-100">
             <span class="text-rose-500 font-bold mt-0.5">✕</span>
@@ -435,48 +726,36 @@
         </ul>
       </div>
 
-      <!-- Current Policy -->
-      <div class="bg-white rounded-3xl border border-amber-200 shadow-sm p-5">
-        <div class="flex items-center gap-2 mb-3">
-          <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center text-sm font-bold">⚠️</span>
-          <h2 class="font-display font-extrabold text-slate-800 text-base sm:text-lg">CURRENT POLICY</h2>
-        </div>
-        <div class="flex items-center gap-2.5 bg-amber-50/70 p-3.5 rounded-2xl border border-amber-100 text-xs sm:text-sm font-bold text-slate-800">
-          <span class="text-rose-500">✕</span>
-          <span>No Self employed</span>
-        </div>
-      </div>
-
       <!-- Things to Know -->
       <div class="bg-white rounded-3xl border border-skysoft-200 shadow-sm p-5">
         <div class="flex items-center gap-2 mb-4">
-          <span class="w-8 h-8 rounded-xl bg-skysoft-100 text-skysoft-600 border border-skysoft-200 flex items-center justify-center text-sm font-bold">💡</span>
-          <h2 class="font-display font-extrabold text-skysoft-900 text-base sm:text-lg">THINGS TO KNOW</h2>
+          <span class="w-8 h-8 rounded-xl bg-skysoft-100 text-skysoft-600 border border-skysoft-200 flex items-center justify-center text-sm font-bold">📌</span>
+          <h2 class="font-display font-extrabold text-skysoft-900 text-base sm:text-lg">Things to Know</h2>
         </div>
 
         <ol class="space-y-2.5 text-xs sm:text-sm font-medium text-slate-700">
-          <li class="flex items-start gap-3 bg-skysoft-50/70 p-3.5 rounded-2xl border border-skysoft-100">
-            <span class="shrink-0 w-6 h-6 rounded-full bg-white text-skysoft-700 border border-skysoft-200 font-display font-extrabold text-xs flex items-center justify-center mt-0.5">1</span>
-            <span>Red IC or PR that is <strong>not from Indonesia or Singapore</strong> is not allowed to do.</span>
+          <li class="flex items-start gap-3 bg-skysoft-50 p-3.5 rounded-2xl border border-skysoft-100">
+            <span class="shrink-0 w-6 h-6 rounded-lg bg-skysoft-500 text-white font-display font-extrabold text-xs flex items-center justify-center mt-0.5">1</span>
+            <span>Red IC or PR that is not from Indonesia or Singapore not allowed to do</span>
           </li>
-          <li class="flex items-start gap-3 bg-skysoft-50/70 p-3.5 rounded-2xl border border-skysoft-100">
-            <span class="shrink-0 w-6 h-6 rounded-full bg-white text-skysoft-700 border border-skysoft-200 font-display font-extrabold text-xs flex items-center justify-center mt-0.5">2</span>
-            <span><strong>Sabah, Sarawak, Labuan &amp; Islands</strong> not allowed.</span>
+          <li class="flex items-start gap-3 bg-skysoft-50 p-3.5 rounded-2xl border border-skysoft-100">
+            <span class="shrink-0 w-6 h-6 rounded-lg bg-skysoft-500 text-white font-display font-extrabold text-xs flex items-center justify-center mt-0.5">2</span>
+            <span>Sabah, Sarawak, Labuan &amp; Islands not allowed</span>
           </li>
-          <li class="flex items-start gap-3 bg-skysoft-50/70 p-3.5 rounded-2xl border border-skysoft-100">
-            <span class="shrink-0 w-6 h-6 rounded-full bg-white text-skysoft-700 border border-skysoft-200 font-display font-extrabold text-xs flex items-center justify-center mt-0.5">3</span>
-            <span>Guarantors must be <strong>IMMEDIATE FAMILY MEMBERS</strong> <span class="text-skysoft-700 font-semibold">(e.g. husband / wife / father / mother / brother / sister / children)</span>.</span>
+          <li class="flex items-start gap-3 bg-skysoft-50 p-3.5 rounded-2xl border border-skysoft-100">
+            <span class="shrink-0 w-6 h-6 rounded-lg bg-skysoft-500 text-white font-display font-extrabold text-xs flex items-center justify-center mt-0.5">3</span>
+            <span>Guarantors must be <strong>IMMEDIATE FAMILY MEMBERS</strong> (e.g., husband / wife / father / mother / brother / sister / children)</span>
           </li>
         </ol>
       </div>
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 4: SUBMISSION REFERENCE (7 Clean Cards)               -->
+    <!-- TAB 4: SUBMISSION REFERENCE (7 Scenario Cards)            -->
     <!-- ========================================================= -->
     <section id="tab-reference" class="tab-panel hidden tab-animate space-y-3.5">
       <div class="bg-white rounded-2xl border border-skysoft-200 px-4 py-3 text-center">
-        <h2 class="font-display font-extrabold text-skysoft-900 text-base">DEALER SUBMISSION REFERENCE</h2>
+        <h2 class="font-display font-extrabold text-skysoft-900 text-base">Dealer Submission Reference</h2>
         <p class="text-xs text-skysoft-600">Quick guide for special scenarios &amp; required documents</p>
       </div>
 
@@ -486,7 +765,7 @@
           <div>
             <div class="flex items-center gap-2 mb-2.5">
               <span class="w-7 h-7 rounded-xl bg-skysoft-100 text-skysoft-700 font-display font-extrabold text-xs flex items-center justify-center">1</span>
-              <h3 class="font-display font-extrabold text-skysoft-900 text-sm">HIRER NO DRIVING LICENSE</h3>
+              <h3 class="font-display font-extrabold text-skysoft-900 text-sm">1. Hirer No Driving License</h3>
             </div>
             <p class="text-xs sm:text-sm font-semibold text-skysoft-600 mb-3">👉 Get a comfort guarantor</p>
           </div>
@@ -501,7 +780,7 @@
           <div>
             <div class="flex items-center gap-2 mb-2.5">
               <span class="w-7 h-7 rounded-xl bg-skysoft-100 text-skysoft-700 font-display font-extrabold text-xs flex items-center justify-center">2</span>
-              <h3 class="font-display font-extrabold text-skysoft-900 text-sm">HIRER INCOME &lt; RM2,000</h3>
+              <h3 class="font-display font-extrabold text-skysoft-900 text-sm">2. Hirer Income &lt; RM2,000</h3>
             </div>
             <p class="text-xs sm:text-sm font-semibold text-skysoft-600 mb-3">👉 Get income guarantor</p>
           </div>
@@ -511,7 +790,7 @@
               IC, Driving License, 3 months payslips &amp; 3 months bank statement
             </div>
             <div class="bg-skysoft-100/80 rounded-2xl p-2.5 border border-skysoft-200 text-[11px] leading-relaxed text-skysoft-900">
-              <span class="font-bold">💡 Only 2 months payslips?</span> Acceptable, must have <strong>3 months bank statement</strong> no matter what.
+              <span class="font-bold">💡 Note:</span> If customer only has 2 months payslips, acceptable BUT must have <strong>3 months bank statement</strong> no matter what.
             </div>
           </div>
         </article>
@@ -521,7 +800,7 @@
           <div>
             <div class="flex items-center gap-2 mb-2.5">
               <span class="w-7 h-7 rounded-xl bg-skysoft-100 text-skysoft-700 font-display font-extrabold text-xs flex items-center justify-center">3</span>
-              <h3 class="font-display font-extrabold text-skysoft-900 text-sm">CUSTOMER PENSION</h3>
+              <h3 class="font-display font-extrabold text-skysoft-900 text-sm">3. Customer Pension</h3>
             </div>
             <p class="text-xs sm:text-sm font-semibold text-skysoft-600 mb-3">👉 Add guarantor if pension slip amount is &lt; RM2,000</p>
           </div>
@@ -536,7 +815,7 @@
           <div>
             <div class="flex items-center gap-2 mb-2.5">
               <span class="w-7 h-7 rounded-xl bg-skysoft-100 text-skysoft-700 font-display font-extrabold text-xs flex items-center justify-center">4</span>
-              <h3 class="font-display font-extrabold text-skysoft-900 text-sm">CUSTOMER NO DEDUCTIONS</h3>
+              <h3 class="font-display font-extrabold text-skysoft-900 text-sm">4. Customer No Deductions</h3>
             </div>
             <p class="text-xs sm:text-sm font-semibold text-skysoft-600 mb-3">👉 Get income guarantor</p>
           </div>
@@ -551,10 +830,10 @@
           <div>
             <div class="flex items-center gap-2 mb-2.5">
               <span class="w-7 h-7 rounded-xl bg-skysoft-100 text-skysoft-700 font-display font-extrabold text-xs flex items-center justify-center">5</span>
-              <h3 class="font-display font-extrabold text-skysoft-900 text-sm">CUSTOMER 18 – 21 YEARS OLD</h3>
+              <h3 class="font-display font-extrabold text-skysoft-900 text-sm">5. Customer 18 – 21 Years Old</h3>
             </div>
             <p class="text-xs font-bold text-slate-700 mb-1">📌 Loan amount capped at RM30k</p>
-            <p class="text-xs sm:text-sm font-semibold text-skysoft-600 mb-3">👉 Higher loan amount: Add income guarantor</p>
+            <p class="text-xs sm:text-sm font-semibold text-skysoft-600 mb-3">👉 For higher loan amount: Add income guarantor</p>
           </div>
           <div class="bg-skysoft-50 rounded-2xl p-3 border border-skysoft-100 text-xs text-slate-700">
             <span class="font-bold text-skysoft-900 block mb-0.5">Docs needed:</span>
@@ -567,7 +846,7 @@
           <div>
             <div class="flex items-center gap-2 mb-2.5">
               <span class="w-7 h-7 rounded-xl bg-skysoft-100 text-skysoft-700 font-display font-extrabold text-xs flex items-center justify-center">6</span>
-              <h3 class="font-display font-extrabold text-skysoft-900 text-sm">CUSTOMER GRAB / LALAMOVE</h3>
+              <h3 class="font-display font-extrabold text-skysoft-900 text-sm">6. Customer Grab / Lalamove</h3>
             </div>
             <p class="text-xs sm:text-sm font-semibold text-skysoft-600 mb-3">👉 Add income guarantor</p>
           </div>
@@ -582,7 +861,7 @@
           <div>
             <div class="flex items-center gap-2 mb-2.5">
               <span class="w-7 h-7 rounded-xl bg-skysoft-100 text-skysoft-700 font-display font-extrabold text-xs flex items-center justify-center">7</span>
-              <h3 class="font-display font-extrabold text-skysoft-900 text-sm">CUSTOMER WORKING IN SINGAPORE</h3>
+              <h3 class="font-display font-extrabold text-skysoft-900 text-sm">7. Customer Working in Singapore</h3>
             </div>
             <p class="text-xs sm:text-sm font-semibold text-skysoft-600 mb-3">👉 Add income guarantor if income is low</p>
           </div>
@@ -595,21 +874,21 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 5: DISBURSEMENT CHECKLIST (Interactive)               -->
+    <!-- TAB 5: INTERACTIVE DISBURSEMENT CHECKLIST                 -->
     <!-- ========================================================= -->
     <section id="tab-checklist" class="tab-panel hidden tab-animate">
       <div class="bg-white rounded-3xl border border-skysoft-200 shadow-sm overflow-hidden">
         <div class="bg-skysoft-100/80 px-5 py-4 border-b border-skysoft-200 flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="font-display font-extrabold text-skysoft-900 text-base sm:text-lg">DISBURSEMENT CHECKLIST</h2>
+            <h2 class="font-display font-extrabold text-skysoft-900 text-base sm:text-lg">Disbursement Checklist</h2>
             <p class="text-xs text-skysoft-700">Tap items as you prepare your file (<span id="checklist-counter" class="font-bold">0/12</span> ready)</p>
           </div>
           <button
             type="button"
             onclick="resetChecklist()"
-            class="bg-white hover:bg-skysoft-50 active:scale-[0.98] text-skysoft-700 border border-skysoft-200 text-xs font-bold px-3.5 py-2 rounded-xl shadow-2xs transition"
+            class="bg-white hover:bg-skysoft-50 active:scale-[0.98] text-skysoft-700 border border-skysoft-200 text-xs font-bold px-3.5 py-2 rounded-xl transition"
           >
-            Reset Checklist
+            Reset
           </button>
         </div>
 
@@ -618,21 +897,70 @@
           <div id="checklist-progress" class="h-full bg-skysoft-500 transition-all duration-300" style="width: 0%"></div>
         </div>
 
-        <!-- Interactive Items Container -->
+        <!-- Interactive Rows Container -->
         <div id="checklist-items" class="p-4 sm:p-5 space-y-2"></div>
       </div>
     </section>
 
     <!-- Footer -->
     <footer class="mt-8 text-center">
-      <div class="inline-flex items-center gap-2 bg-white px-4 py-2.5 rounded-full border border-skysoft-200 shadow-2xs text-xs font-bold text-skysoft-800">
+      <div class="inline-flex items-center gap-2 bg-white px-4 py-2.5 rounded-full border border-skysoft-200 text-xs font-bold text-skysoft-800">
         <span>🚗💙</span>
         <span>Let's Close More Cases Together! &bull; Genie Financing</span>
       </div>
     </footer>
   </div>
 
-  <!-- Toast Notification for Copy & Reset Actions -->
+  <!-- ========================================================= -->
+  <!-- MODAL FOR FORM PREVIEW / PRINT                            -->
+  <!-- ========================================================= -->
+  <div
+    id="form-preview-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-form-title"
+    class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-5"
+  >
+    <div class="bg-white w-full max-w-3xl max-h-[90vh] rounded-3xl border border-skysoft-200 shadow-2xl flex flex-col overflow-hidden">
+      <!-- Modal Header -->
+      <div class="bg-skysoft-100/90 px-5 py-3.5 border-b border-skysoft-200 flex items-center justify-between gap-2">
+        <h3 id="modal-form-title" class="font-display font-extrabold text-skysoft-900 text-sm sm:text-base truncate">
+          Form Preview
+        </h3>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="downloadCurrentPreviewDoc()"
+            class="bg-skysoft-500 hover:bg-skysoft-600 text-white text-xs font-bold px-3 py-2 rounded-xl transition"
+          >
+            Download .doc
+          </button>
+          <button
+            type="button"
+            onclick="window.print()"
+            class="bg-white hover:bg-skysoft-50 text-skysoft-800 border border-skysoft-200 text-xs font-bold px-3 py-2 rounded-xl transition"
+          >
+            Print / PDF
+          </button>
+          <button
+            type="button"
+            onclick="closeFormPreview()"
+            aria-label="Close Preview"
+            class="w-8 h-8 rounded-xl bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-skysoft-200 font-bold flex items-center justify-center transition"
+          >
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Printable Document Body -->
+      <div class="overflow-y-auto p-5 sm:p-8 bg-slate-50">
+        <div id="form-preview-printable" class="bg-white border border-slate-300 rounded-xl p-6 sm:p-8 text-slate-900 text-xs leading-relaxed shadow-xs"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
   <div
     id="toast"
     role="status"
@@ -641,56 +969,20 @@
   >
     <div class="bg-skysoft-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg flex items-center gap-2">
       <span>✅</span>
-      <span id="toast-message">Copied to clipboard!</span>
+      <span id="toast-message">Copied!</span>
     </div>
   </div>
 
   <script>
-    // Disbursement checklist data
-    const checklistData = [
-      "Invoice original",
-      "VOC copy OR JPJ search RM150",
-      "Roadtax",
-      "Insurance cover note",
-      "B5 & B7 with hirer sign",
-      "LOU",
-      "Hirer & gtor IC, license copy",
-      "Delivery order",
-      "Signing photo (hirer and gtor)",
-      "Delivery photo (show car plate no & hirer face)",
-      "Thumbprint / biometric",
-      "AP K1 & K69 (for used recond)"
-    ];
-
-    const STORAGE_KEY = "genie_financing_disbursement_v1";
-    let checkedState = new Array(checklistData.length).fill(false);
-
-    // Load saved checklist state safely
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length === checklistData.length) {
-          checkedState = parsed;
-        }
-      }
-    } catch (e) {
-      // Ignore storage restrictions in private browsing
-    }
-
-    // Tab switching logic
+    // =========================================================
+    // 1. TAB SWITCHING
+    // =========================================================
     function switchTab(tabName) {
-      const panels = document.querySelectorAll(".tab-panel");
-      panels.forEach((panel) => {
-        if (panel.id === `tab-${tabName}`) {
-          panel.classList.remove("hidden");
-        } else {
-          panel.classList.add("hidden");
-        }
+      document.querySelectorAll(".tab-panel").forEach((panel) => {
+        panel.classList.toggle("hidden", panel.id !== `tab-${tabName}`);
       });
 
-      const buttons = document.querySelectorAll(".tab-btn");
-      buttons.forEach((btn) => {
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
         const isActive = btn.dataset.tab === tabName;
         btn.setAttribute("aria-selected", isActive ? "true" : "false");
         if (isActive) {
@@ -703,7 +995,345 @@
       });
     }
 
-    // Render interactive checklist items
+    // =========================================================
+    // 2. DOWNLOADABLE & PRINTABLE FORM TEMPLATES
+    // =========================================================
+    const FORM_TEMPLATES = {
+      "dealer-panel": {
+        filename: "GFS_Dealer_Panel_Application_Form.doc",
+        title: "GFS Dealer Panel Application Form",
+        html: `
+          <div style="font-family: Arial, sans-serif; color: #111; line-height: 1.45;">
+            <div style="border-bottom: 2px solid #1C71C7; padding-bottom: 10px; margin-bottom: 14px;">
+              <h2 style="margin: 0; color: #0F3057; font-size: 18px;">GENIE | Financing Made Easy (A Subsidiary of CARRO Group)</h2>
+              <p style="margin: 2px 0 0; font-size: 11px; color: #444;">
+                <strong>GFS TECHNOLOGY SDN BHD</strong> (SSM ID: 201901031320 | Co Reg No.: 1340650-H)<br/>
+                Unit 3B-07-01, Level 7, Tower 3B, UOA Business Park, No. 1 Jalan Pengaturcara U1/51A, Seksyen U1, 40150 Shah Alam, Selangor.<br/>
+                Tel No.: 03-78904489 | Email: customer.care@geniefinancing.com
+              </p>
+            </div>
+
+            <h3 style="background: #E3F2FD; color: #0F3057; padding: 6px 10px; font-size: 13px; margin: 12px 0 8px;">APPLICATION FORM (Tick whichever applicable)</h3>
+            <table style="width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 12px;" border="1" cellpadding="6">
+              <tr>
+                <td>&#9744; HP INTRODUCER</td>
+                <td>&#9744; CREDIT TERM</td>
+                <td>&#9744; RECONDITIONED</td>
+              </tr>
+              <tr>
+                <td>&#9744; NEW FACILITY — Request Amount (RM): ____________</td>
+                <td colspan="2">&#9744; INCREASE LIMIT — Current (RM): ________ | New Limit (RM): ________</td>
+              </tr>
+            </table>
+
+            <h3 style="background: #E3F2FD; color: #0F3057; padding: 6px 10px; font-size: 13px; margin: 12px 0 8px;">BUSINESS PARTICULARS</h3>
+            <table style="width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 12px;" border="1" cellpadding="6">
+              <tr><td style="width: 30%;"><strong>Business Name</strong></td><td colspan="3"></td></tr>
+              <tr><td><strong>Registration No.</strong></td><td></td><td><strong>Establishment Date</strong></td><td></td></tr>
+              <tr>
+                <td><strong>Constitution</strong></td>
+                <td colspan="3">&#9744; Sole Proprietorship &nbsp; &#9744; Partnership &nbsp; &#9744; Private Limited &nbsp; &#9744; Limited Liability Partnership</td>
+              </tr>
+              <tr><td><strong>Principal Business Activity</strong></td><td></td><td><strong>TIN Number</strong></td><td></td></tr>
+              <tr><td><strong>Office Address</strong></td><td colspan="3" style="height: 36px;"></td></tr>
+              <tr><td><strong>Office Tel No.</strong></td><td></td><td><strong>Email Address</strong></td><td></td></tr>
+              <tr><td><strong>No. of Employees</strong></td><td></td><td><strong>Avg Monthly Car Sales</strong></td><td>Units: ______ | Amount (RM): ________</td></tr>
+            </table>
+
+            <h3 style="background: #E3F2FD; color: #0F3057; padding: 6px 10px; font-size: 13px; margin: 12px 0 8px;">PERSONAL PARTICULARS (BUSINESS OWNER, PARTNER &amp; COMPANY DIRECTOR)</h3>
+            <table style="width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 12px;" border="1" cellpadding="6">
+              <tr>
+                <td><strong>Relationship</strong></td>
+                <td colspan="3">&#9744; Sole Proprietor &nbsp; &#9744; Director &nbsp; &#9744; Partnership &nbsp; &#9744; Shareholder (Shareholding: ____%)</td>
+              </tr>
+              <tr><td><strong>Full Name as per NRIC/Passport</strong></td><td colspan="3"></td></tr>
+              <tr><td><strong>NRIC / Passport No.</strong></td><td></td><td><strong>Mobile No.</strong></td><td></td></tr>
+              <tr><td><strong>Home Address</strong></td><td colspan="3" style="height: 32px;"></td></tr>
+              <tr><td><strong>Email Address</strong></td><td></td><td><strong>Marital Status</strong></td><td>&#9744; Single &#9744; Married &#9744; Divorced &#9744; Widowed</td></tr>
+              <tr><td><strong>Race</strong></td><td>&#9744; Malay &#9744; Chinese &#9744; Indian &#9744; Pribumi &#9744; Others</td><td><strong>Residential Status</strong></td><td>&#9744; Malaysian &#9744; Permanent Resident &#9744; Others</td></tr>
+            </table>
+
+            <h3 style="background: #E3F2FD; color: #0F3057; padding: 6px 10px; font-size: 13px; margin: 12px 0 8px;">DECLARATION, AUTHORISATION AND ACKNOWLEDGEMENT</h3>
+            <p style="font-size: 10.5px; text-align: justify;">
+              By signing below, I/We have accessed, read, understood, and accepted the GFS TECHNOLOGY SDN. BHD. ('GFS') Terms and Conditions (https://www.gfstech.com.my/terms) and Privacy Notice (https://www.gfstech.com.my/privacy) and consent to my/our personal data being processed and used by GFS. I/We authorize and give full consent to GFS to conduct credit and/or other checks with CTOS Data Systems Sdn Bhd, Credit Bureau Malaysia Sdn Bhd, Experian Information Services (Malaysia) Sdn Bhd, and FIS Data Reference Sdn Bhd. I/We confirm all information given is true, complete, and accurate and agree to indemnify GFS on a full indemnity basis against all losses arising from any inaccuracy.
+            </p>
+            <table style="width: 100%; border-collapse: collapse; font-size: 11px; margin: 10px 0 16px;" border="1" cellpadding="8">
+              <tr>
+                <td style="width: 34%; height: 65px; vertical-align: bottom;"><strong>Corporate Application</strong><br/>(Sign &amp; Company Stamp)<br/>Co Name / Reg No. / Date:</td>
+                <td style="width: 33%; vertical-align: bottom;"><strong>Signature of Guarantor 1</strong><br/>Name / NRIC / Designation / Date:</td>
+                <td style="width: 33%; vertical-align: bottom;"><strong>Signature of Guarantor 2</strong><br/>Name / NRIC / Designation / Date:</td>
+              </tr>
+            </table>
+
+            <hr style="border: 0; border-top: 1px dashed #999; margin: 16px 0;" />
+            <h3 style="color: #0F3057; font-size: 13px; margin-bottom: 6px;">LETTER 1: AUTHORIZATION TO CREDIT HP DISBURSEMENT VIA INTER-BANK GIRO (IBG)</h3>
+            <p style="font-size: 11px;">
+              <strong>To: GFS Technology Sdn Bhd</strong> (On Dealer's Letterhead) &nbsp;&nbsp; Date: ______________<br/>
+              We hereby consent and authorize you to credit all HP disbursements/payments via Inter-Bank GIRO directly to our bank account below:<br/>
+              Account Holder Name: ________________________ | Company Reg. No.: ___________________<br/>
+              Bank / Financial Inst.: ________________________ | Account Number: ____________________<br/>
+              <em>Dealer's Company Stamp &amp; Signature / Name / Date:</em> _______________________________
+            </p>
+
+            <hr style="border: 0; border-top: 1px dashed #999; margin: 16px 0;" />
+            <h3 style="color: #0F3057; font-size: 13px; margin-bottom: 6px;">LETTER 2: AUTHORIZED SIGNATORIES / WITNESSES</h3>
+            <p style="font-size: 11px;">
+              We hereby authorize the following personnel from our company to act as witness on behalf of GFS Technology Sdn Bhd on the GFS Hire Purchase agreement executed by the customer (enclosed MYKAD copies):<br/>
+              1) Name: ____________________ | IC No.: ________________ | Designation: ______________<br/>
+              2) Name: ____________________ | IC No.: ________________ | Designation: ______________<br/>
+              3) Name: ____________________ | IC No.: ________________ | Designation: ______________<br/>
+              <em>Dealer's Company Stamp &amp; Signature / Name / Date:</em> _______________________________
+            </p>
+
+            <hr style="border: 0; border-top: 1px dashed #999; margin: 16px 0;" />
+            <h3 style="color: #0F3057; font-size: 13px; margin-bottom: 6px;">LETTER 3: UNDERTAKING AND INDEMNITY FOR CONFIDENTIALITY AND NON-DISCLOSURE</h3>
+            <p style="font-size: 10.5px; text-align: justify;">
+              We, [INSERT DEALER'S NAME] [Registration No.: ________________], confirm that we have obtained our customer's prior written consent to submit hire purchase application(s) to GFS Technology Sdn Bhd, and undertake to keep all Customer's Data strictly confidential in compliance with the Malaysian Personal Data Protection Act 2010 (PDPA), and indemnify GFS against any loss or claim arising from any breach.<br/><br/>
+              Authorised Signatory Name: ___________________ | NRIC No.: ___________________ | Designation: ___________________ | Company Stamp &amp; Date: ___________________
+            </p>
+          </div>
+        `
+      },
+      "hp-application": {
+        filename: "GFS_HP_Application_and_Consent_Form.doc",
+        title: "Customer Application Form & Consent Form",
+        html: `
+          <div style="font-family: Arial, sans-serif; color: #111; line-height: 1.45;">
+            <div style="border-bottom: 2px solid #1C71C7; padding-bottom: 10px; margin-bottom: 14px;">
+              <h2 style="margin: 0; color: #0F3057; font-size: 18px;">GENIE | HIRE PURCHASE APPLICATION FORM &amp; CONSENT FORM</h2>
+              <p style="margin: 2px 0 0; font-size: 11px; color: #444;">
+                <strong>GFS TECHNOLOGY SDN BHD</strong> (SSM ID: 201901031320 | Co Reg No.: 1340650-H) — A Subsidiary of CARRO Group
+              </p>
+            </div>
+
+            <h3 style="background: #E3F2FD; color: #0F3057; padding: 6px 10px; font-size: 13px; margin: 10px 0 6px;">PART A: PARTICULAR OF GOODS</h3>
+            <table style="width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 10px;" border="1" cellpadding="6">
+              <tr><td><strong>Dealer Name</strong></td><td></td><td><strong>Dealer ID</strong></td><td></td></tr>
+              <tr><td><strong>Salesman Name</strong></td><td></td><td><strong>Salesman HP No.</strong></td><td></td></tr>
+              <tr><td><strong>Registration No.</strong></td><td></td><td><strong>Vehicle Year Make</strong></td><td></td></tr>
+              <tr><td><strong>Vehicle Make &amp; Model</strong></td><td></td><td><strong>C.C.</strong></td><td></td></tr>
+            </table>
+
+            <h3 style="background: #E3F2FD; color: #0F3057; padding: 6px 10px; font-size: 13px; margin: 10px 0 6px;">PART B: INDIVIDUAL APPLICANT (HIRER)</h3>
+            <table style="width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 10px;" border="1" cellpadding="6">
+              <tr><td><strong>Name as in NRIC</strong></td><td colspan="3"></td></tr>
+              <tr><td><strong>NRIC No.</strong></td><td></td><td><strong>Age / Marital Status</strong></td><td></td></tr>
+              <tr><td><strong>Handphone No.</strong></td><td></td><td><strong>Home Telephone</strong></td><td></td></tr>
+              <tr><td><strong>Email</strong></td><td></td><td><strong>Education Level</strong></td><td></td></tr>
+              <tr><td><strong>Home Address</strong></td><td colspan="3"></td></tr>
+              <tr><td><strong>Property Ownership</strong></td><td>Owned / Rented / Family</td><td><strong>Length of Stay</strong></td><td></td></tr>
+              <tr><td><strong>Name of Employer</strong></td><td></td><td><strong>Occupation / Business</strong></td><td></td></tr>
+              <tr><td><strong>Address of Employer</strong></td><td colspan="3"></td></tr>
+              <tr><td><strong>Length of Employment</strong></td><td></td><td><strong>Gross Monthly Income (RM)</strong></td><td></td></tr>
+              <tr><td><strong>Personal Reference (1)</strong></td><td>Name &amp; Contact:</td><td><strong>Relationship</strong></td><td></td></tr>
+              <tr><td><strong>Personal Reference (2)</strong></td><td>Name &amp; Contact:</td><td><strong>Relationship</strong></td><td></td></tr>
+            </table>
+
+            <h3 style="background: #E3F2FD; color: #0F3057; padding: 6px 10px; font-size: 13px; margin: 10px 0 6px;">PART C: FINANCING DETAILS</h3>
+            <table style="width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 10px;" border="1" cellpadding="6">
+              <tr><td><strong>Selling Price (RM)</strong></td><td></td><td><strong>Interest Rate (%)</strong></td><td></td></tr>
+              <tr><td><strong>Loan Amount (RM)</strong></td><td></td><td><strong>Tenure (Months)</strong></td><td></td></tr>
+              <tr><td><strong>Monthly Instalment (RM)</strong></td><td></td><td><strong>Final Instalment (RM)</strong></td><td></td></tr>
+            </table>
+
+            <h3 style="background: #E3F2FD; color: #0F3057; padding: 6px 10px; font-size: 13px; margin: 10px 0 6px;">PART D: GUARANTOR 1 &amp; GUARANTOR 2</h3>
+            <table style="width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 12px;" border="1" cellpadding="6">
+              <tr><td><strong>Guarantor 1 Name</strong></td><td></td><td><strong>NRIC No.</strong></td><td></td></tr>
+              <tr><td><strong>Handphone &amp; Email</strong></td><td></td><td><strong>Relationship to Hirer</strong></td><td></td></tr>
+              <tr><td><strong>Employer &amp; Occupation</strong></td><td></td><td><strong>Gross Monthly Income (RM)</strong></td><td></td></tr>
+              <tr><td><strong>Guarantor 2 Name</strong></td><td></td><td><strong>NRIC No.</strong></td><td></td></tr>
+              <tr><td><strong>Handphone &amp; Email</strong></td><td></td><td><strong>Relationship to Hirer</strong></td><td></td></tr>
+              <tr><td><strong>Employer &amp; Occupation</strong></td><td></td><td><strong>Gross Monthly Income (RM)</strong></td><td></td></tr>
+            </table>
+
+            <h3 style="background: #E3F2FD; color: #0F3057; padding: 6px 10px; font-size: 13px; margin: 10px 0 6px;">PART E: PDPA &amp; CREDIT REPORTING AGENCIES ACT 2010 (CRA) CONSENT</h3>
+            <p style="font-size: 10.5px; text-align: justify;">
+              <strong>English:</strong> Pursuant to the Credit Reporting Agencies Act 2010 ("CRA") and GFS Technology Sdn Bhd's Privacy Notice (www.gfstech.com.my), I/We hereby irrevocably consent to GFS Technology Sdn Bhd obtaining and disclosing my/our credit information from/to Experian Information Services (Malaysia) Sdn Bhd, CTOS Data Systems Sdn Bhd, Credit Bureau Malaysia Sdn Bhd, and FIS Data Reference Sdn Bhd for account opening, credit evaluation, review, monitoring, and debt recovery purposes.<br/><br/>
+              <strong>Bahasa Melayu:</strong> Menurut Akta Agensi Pelaporan Kredit 2010 ("CRA") dan Notis Privasi GFS Technology Sdn Bhd, saya/kami dengan ini memberi kebenaran kepada GFS Technology Sdn Bhd untuk mendapatkan dan/atau mendedahkan maklumat kredit saya/kami daripada/kepada Experian, CTOS, Credit Bureau Malaysia, dan FIS Data Reference bagi tujuan penilaian dan semakan kredit.
+            </p>
+
+            <table style="width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 12px;" border="1" cellpadding="8">
+              <tr>
+                <td style="width: 34%; height: 65px; vertical-align: bottom;"><strong>Signature of Hirer / Tandatangan Penyewa</strong><br/>Name / Nama:<br/>NRIC / Date:</td>
+                <td style="width: 33%; vertical-align: bottom;"><strong>Signature of Guarantor 1 / Penjamin 1</strong><br/>Name / Nama:<br/>NRIC / Date:</td>
+                <td style="width: 33%; vertical-align: bottom;"><strong>Signature of Guarantor 2 / Penjamin 2</strong><br/>Name / Nama:<br/>NRIC / Date:</td>
+              </tr>
+            </table>
+          </div>
+        `
+      },
+      "buyback-letter": {
+        filename: "Buyback_and_Indemnity_Letter_Used_Recond.doc",
+        title: "Buyback & Indemnity Letter (For Used Recond)",
+        html: `
+          <div style="font-family: Arial, sans-serif; color: #111; line-height: 1.55;">
+            <div style="background: #FEF3C7; border: 1px solid #F59E0B; padding: 6px 12px; font-size: 11px; font-weight: bold; color: #92400E; margin-bottom: 14px;">
+              REMARK: FOR USED RECOND VEHICLES ONLY (MISSING AP K1 &amp; JK69)
+            </div>
+
+            <h3 style="color: #0F3057; font-size: 14px; border-bottom: 1px solid #CBD5E1; padding-bottom: 4px;">PART 1: DEALER LETTER OF UNDERTAKING AND INDEMNITY</h3>
+            <p style="font-size: 11.5px;">
+              <strong>[DEALER COMPANY NAME &amp; ADDRESS]</strong><br/>
+              Date: ______________________
+            </p>
+            <p style="font-size: 11.5px;">
+              <strong>GFS TECHNOLOGY SDN BHD</strong><br/>
+              Unit 3B-07-01, Level 7, Tower 3B, UOA Business Park,<br/>
+              No. 1, Jalan Pengaturcara U1/51A, Section U1, 40150 Shah Alam, Selangor Darul Ehsan.
+            </p>
+            <p style="font-size: 11.5px;">
+              Dear Sirs,<br/>
+              <strong><u>LETTER OF UNDERTAKING AND INDEMNITY</u></strong>
+            </p>
+            <table style="width: 100%; border-collapse: collapse; font-size: 11.5px; margin: 8px 0;" cellpadding="4">
+              <tr><td style="width: 28%;"><strong>HIRER</strong></td><td>: ____________________________________________</td></tr>
+              <tr><td><strong>NRIC</strong></td><td>: ____________________________________________</td></tr>
+              <tr><td><strong>VEHICLE NO</strong></td><td>: ____________________________________________</td></tr>
+              <tr><td><strong>MAKE &amp; MODEL</strong></td><td>: ____________________________________________</td></tr>
+              <tr><td><strong>ENGINE NO</strong></td><td>: ____________________________________________</td></tr>
+              <tr><td><strong>CHASSIS NO</strong></td><td>: ____________________________________________</td></tr>
+              <tr><td><strong>FINANCIER</strong></td><td>: <strong>GFS TECHNOLOGY SDN BHD</strong></td></tr>
+            </table>
+            <p style="font-size: 11.5px; text-align: justify;">
+              We, <strong>[DEALER COMPANY NAME]</strong> acknowledged that the AP (K1 and JK69) for the vehicle mentioned above had lost and could not be located anymore.
+            </p>
+            <p style="font-size: 11.5px; text-align: justify;">
+              As such, we undertake to you as the proposed HP Owner, we will compensate you and keep you indemnified against all loss and expenses, including but not limited to the whole Hire Purchase price for the vehicle, in the event there is any issue arising regarding the vehicle whether originated from the Hirer or any other party.
+            </p>
+            <p style="font-size: 11.5px; margin-top: 16px;">
+              Thank you.<br/>
+              Yours sincerely,<br/><br/>
+              __________________________________________<br/>
+              Name: ___________________________<br/>
+              NRIC: ___________________________<br/>
+              Designation &amp; Company Stamp: ___________________________
+            </p>
+
+            <hr style="border: 0; border-top: 1px dashed #94A3B8; margin: 22px 0;" />
+
+            <h3 style="color: #0F3057; font-size: 14px; border-bottom: 1px solid #CBD5E1; padding-bottom: 4px;">PART 2: HIRER AP WAIVER &amp; UNDERTAKING LETTER</h3>
+            <p style="font-size: 11.5px;">
+              <strong>HIRER NAME:</strong> ____________________________________<br/>
+              <strong>NRIC:</strong> ____________________________________<br/>
+              <strong>ADDRESS:</strong> ____________________________________<br/>
+              Date: ______________________
+            </p>
+            <p style="font-size: 11.5px;">
+              <strong>GFS TECHNOLOGY SDN BHD</strong><br/>
+              Unit 3B-07-01, Level 7, Tower 3B, UOA Business Park,<br/>
+              No. 1, Jalan Pengaturcara U1/51A, Section U1, 40150 Shah Alam, Selangor Darul Ehsan.
+            </p>
+            <p style="font-size: 11.5px;">
+              Dear Sirs,<br/>
+              <strong>FINANCIER:</strong> GFS TECHNOLOGY SDN BHD<br/>
+              <strong>VEHICLE NO:</strong> ___________________ &nbsp;|&nbsp; <strong>MAKE &amp; MODEL:</strong> ___________________<br/>
+              <strong>ENGINE NO:</strong> ___________________ &nbsp;|&nbsp; <strong>CHASSIS NO:</strong> ___________________
+            </p>
+            <p style="font-size: 11.5px; text-align: justify;">
+              I, ____________________________________ NRIC ________________________ have applied Hire Purchase facility from your goodselves for the abovementioned vehicle.
+            </p>
+            <p style="font-size: 11.5px; text-align: justify;">
+              I would like to inform that the permit AP (K1 and JK69) for the vehicle had lost and could not be located anymore. As such, I would like to seek your indulgence to waive the requirement for these documents. I hereby undertake that I will not raise any issue regarding these documents against GFS Technology Sdn Bhd.
+            </p>
+            <p style="font-size: 11.5px; margin-top: 16px;">
+              Thank you.<br/>
+              Yours sincerely,<br/><br/>
+              __________________________________________<br/>
+              Name: ___________________________<br/>
+              NRIC: ___________________________
+            </p>
+          </div>
+        `
+      }
+    };
+
+    let activePreviewKey = null;
+
+    function downloadFormDoc(formKey) {
+      const formObj = FORM_TEMPLATES[formKey];
+      if (!formObj) return;
+
+      const docContent = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><meta charset='utf-8'><title>${formObj.title}</title></head>
+        <body>${formObj.html}</body>
+        </html>
+      `;
+
+      const blob = new Blob(['\ufeff', docContent], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = formObj.filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+      showToast(`Downloading ${formObj.filename}...`);
+    }
+
+    function openFormPreview(formKey) {
+      const formObj = FORM_TEMPLATES[formKey];
+      if (!formObj) return;
+
+      activePreviewKey = formKey;
+      document.getElementById("modal-form-title").textContent = formObj.title;
+      document.getElementById("form-preview-printable").innerHTML = formObj.html;
+      document.getElementById("form-preview-modal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeFormPreview() {
+      document.getElementById("form-preview-modal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    function downloadCurrentPreviewDoc() {
+      if (activePreviewKey) {
+        downloadFormDoc(activePreviewKey);
+      }
+    }
+
+    // Close preview modal on backdrop click or Escape key
+    document.getElementById("form-preview-modal").addEventListener("click", function (e) {
+      if (e.target === this) closeFormPreview();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") closeFormPreview();
+    });
+
+    // =========================================================
+    // 3. INTERACTIVE DISBURSEMENT CHECKLIST
+    // =========================================================
+    const checklistData = [
+      "Invoice Original",
+      "VOC Copy OR JPJ Search RM150",
+      "Roadtax",
+      "Insurance Cover Note",
+      "B5 & B7 Inspection (with Hirer Sign)",
+      "LOU (Letter of Undertaking)",
+      "Hirer & Guarantor IC & License Copy",
+      "Delivery Order (DO)",
+      "Signing Photo (Hirer & Guarantor)",
+      "Delivery Photo (Show car plate no. & hirer face)",
+      "Thumbprint / Biometric",
+      "AP K1 & K69 (for used recond)"
+    ];
+
+    const STORAGE_KEY = "genie_financing_disbursement_v2";
+    let checkedState = new Array(checklistData.length).fill(false);
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.length === checklistData.length) {
+          checkedState = parsed;
+        }
+      }
+    } catch (e) {}
+
     function renderChecklist() {
       const container = document.getElementById("checklist-items");
       container.innerHTML = "";
@@ -733,7 +1363,6 @@
             <span class="text-skysoft-600 font-bold mr-1">${index + 1}.</span>${label}
           </span>
         `;
-
         container.appendChild(row);
       });
 
@@ -760,7 +1389,9 @@
       showToast("Checklist reset!");
     }
 
-    // Copy to clipboard using reliable textarea fallback for iframe compatibility
+    // =========================================================
+    // 4. COPY TO CLIPBOARD & TOAST FEEDBACK
+    // =========================================================
     function copyText(text, successMsg) {
       const textArea = document.createElement("textarea");
       textArea.value = text;
@@ -780,7 +1411,6 @@
       document.body.removeChild(textArea);
     }
 
-    // Toast feedback helper
     let toastTimeout;
     function showToast(message) {
       const toast = document.getElementById("toast");
@@ -797,349 +1427,6 @@
       }, 2200);
     }
 
-    // Printable & Word-compatible Document Templates for Forms Tab
-    const FORM_TEMPLATES = {
-      dealer_panel: {
-        filename: "GFS_Dealer_Panel_Application_Form.doc",
-        title: "GFS Dealer Panel Application Form",
-        html: `
-          <div class="doc-header">
-            <h1>GENIE FINANCING — GFS TECHNOLOGY SDN BHD</h1>
-            <p>SSM ID: 201901031320 | Co Reg No.: 1340650-H &bull; A Subsidiary of CARRO Group</p>
-            <p>Unit 3B-07-01, Level 7, Tower 3B, UOA Business Park, No.1 Jalan Pengaturcara U1/51A, Seksyen U1, 40150 Shah Alam, Selangor | Tel: 03-78904489</p>
-          </div>
-
-          <h2>DEALER PANEL APPLICATION FORM (GFS/CT/AF-June2023)</h2>
-          <p><strong>Tick whichever applicable:</strong> &nbsp; &#9744; HP INTRODUCER &nbsp;&nbsp; &#9744; CREDIT TERM &nbsp;&nbsp; &#9744; NEW FACILITY (Request Amount: RM ____________) &nbsp;&nbsp; &#9744; INCREASE LIMIT (Current: RM _________ / New: RM _________) &nbsp;&nbsp; &#9744; RECONDITIONED</p>
-
-          <table>
-            <tr><th colspan="2">BUSINESS PARTICULARS</th></tr>
-            <tr><td width="35%"><strong>Business Name</strong></td><td></td></tr>
-            <tr><td><strong>Registration No.</strong></td><td></td></tr>
-            <tr><td><strong>Establishment Date</strong></td><td></td></tr>
-            <tr><td><strong>Business Constitution</strong></td><td>&#9744; Sole Proprietorship &nbsp; &#9744; Partnership &nbsp; &#9744; Private Limited &nbsp; &#9744; Limited Liability Partnership</td></tr>
-            <tr><td><strong>Principal Business Activity</strong></td><td></td></tr>
-            <tr><td><strong>TIN Number</strong></td><td></td></tr>
-            <tr><td><strong>Office Address</strong></td><td height="36"></td></tr>
-            <tr><td><strong>Office Tel No.</strong></td><td></td></tr>
-            <tr><td><strong>Email Address</strong></td><td></td></tr>
-            <tr><td><strong>No. of Employees</strong></td><td></td></tr>
-            <tr><td><strong>Average Monthly Car Sales</strong></td><td>Units: ______________________ &nbsp;&nbsp;&nbsp; Amount (RM): ______________________</td></tr>
-          </table>
-
-          <table>
-            <tr><th colspan="2">PERSONAL PARTICULARS (BUSINESS OWNER, PARTNER &amp; COMPANY DIRECTOR 1)</th></tr>
-            <tr><td width="35%"><strong>Relationship</strong></td><td>&#9744; Sole Proprietor &nbsp; &#9744; Director &nbsp; &#9744; Partnership &nbsp; &#9744; Shareholder (______%)</td></tr>
-            <tr><td><strong>Full Name as per NRIC/Passport</strong></td><td></td></tr>
-            <tr><td><strong>NRIC / Passport No.</strong></td><td></td></tr>
-            <tr><td><strong>Home Address</strong></td><td height="32"></td></tr>
-            <tr><td><strong>Mobile No. / Email</strong></td><td>Mobile: _______________________ &nbsp; Email: _______________________</td></tr>
-            <tr><td><strong>Race</strong></td><td>&#9744; Malay &nbsp; &#9744; Chinese &nbsp; &#9744; Indian &nbsp; &#9744; Pribumi &nbsp; &#9744; Others: ______________</td></tr>
-            <tr><td><strong>Marital Status</strong></td><td>&#9744; Single &nbsp; &#9744; Married &nbsp; &#9744; Divorced &nbsp; &#9744; Widowed</td></tr>
-            <tr><td><strong>Residential Status</strong></td><td>&#9744; Malaysian &nbsp; &#9744; Permanent Resident &nbsp; &#9744; Others: ______________</td></tr>
-          </table>
-
-          <table>
-            <tr><th colspan="2">PERSONAL PARTICULARS (PARTNER / DIRECTOR 2 — IF APPLICABLE)</th></tr>
-            <tr><td width="35%"><strong>Relationship</strong></td><td>&#9744; Sole Proprietor &nbsp; &#9744; Director &nbsp; &#9744; Partnership &nbsp; &#9744; Shareholder (______%)</td></tr>
-            <tr><td><strong>Full Name as per NRIC/Passport</strong></td><td></td></tr>
-            <tr><td><strong>NRIC / Passport No.</strong></td><td></td></tr>
-            <tr><td><strong>Home Address</strong></td><td height="32"></td></tr>
-            <tr><td><strong>Mobile No. / Email</strong></td><td>Mobile: _______________________ &nbsp; Email: _______________________</td></tr>
-            <tr><td><strong>Race / Marital / Residential</strong></td><td>Race: ___________ &nbsp; Marital: ___________ &nbsp; Residential: ___________</td></tr>
-          </table>
-
-          <h3>DECLARATION, AUTHORISATION AND ACKNOWLEDGEMENT</h3>
-          <p class="small">By signing below, I/We confirm that I/We have accessed, read, understood, and accepted the GFS Technology Sdn. Bhd. ("GFS") Terms and Conditions (https://www.gfstech.com.my/terms) and Privacy Notice (https://www.gfstech.com.my/privacy), and give full consent to GFS to conduct credit checks with registered credit reporting agencies (CTOS, Credit Bureau Malaysia, Experian, FIS Data Reference). I/We confirm all information given is true, complete, and accurate.</p>
-
-          <table>
-            <tr>
-              <th width="34%">Corporate Application<br/><span style="font-weight:normal;font-size:10px;">(Sign &amp; affix corporate stamp)</span></th>
-              <th width="33%">Signature of Guarantor 1<br/><span style="font-weight:normal;font-size:10px;">(If applicable)</span></th>
-              <th width="33%">Signature of Guarantor 2<br/><span style="font-weight:normal;font-size:10px;">(If applicable)</span></th>
-            </tr>
-            <tr>
-              <td height="65"></td>
-              <td></td>
-              <td></td>
-            </tr>
-            <tr>
-              <td>Co Name:<br/>Reg No.:<br/>Date:</td>
-              <td>Name:<br/>NRIC/Passport:<br/>Designation / Date:</td>
-              <td>Name:<br/>NRIC/Passport:<br/>Designation / Date:</td>
-            </tr>
-          </table>
-
-          <div class="page-break"></div>
-
-          <h2>AUTHORIZATION TO CREDIT HP DISBURSEMENT VIA INTER-BANK GIRO (IBG)</h2>
-          <p><strong>[Print on Dealer's Letterhead]</strong> &nbsp;&nbsp;&nbsp; Date: _______________________</p>
-          <p>To: <strong>GFS Technology Sdn Bhd</strong></p>
-          <p>We hereby consent and authorize you to credit all HP disbursements/payments via Inter-Bank GIRO directly to our bank account maintained with the below Bank/Financial Institution with effect from the date of this letter. This Letter shall serve as a Master Authorization for all funding of Hire Purchase facilities, unless advised otherwise in writing.</p>
-          <table>
-            <tr><td width="35%"><strong>Account Holder Name</strong></td><td></td></tr>
-            <tr><td><strong>Company / Business Reg. No.</strong></td><td></td></tr>
-            <tr><td><strong>Bank / Financial Institution</strong></td><td></td></tr>
-            <tr><td><strong>Account Number</strong></td><td></td></tr>
-          </table>
-          <p>Yours faithfully,<br/><br/><br/>________________________________________<br/>Dealer's Company Stamp &amp; Signature<br/>Dealer's Name: _______________________ &nbsp; Date: _______________________</p>
-
-          <hr/>
-
-          <h2>AUTHORIZED SIGNATORIES (WITNESS AUTHORIZATION)</h2>
-          <p><strong>[Print on Dealer's Letterhead]</strong> &nbsp;&nbsp;&nbsp; Date: _______________________</p>
-          <p>To: <strong>GFS Technology Sdn Bhd</strong></p>
-          <p>We hereby consent and authorize the following personnel from our company to act as witness on behalf of GFS Technology Sdn Bhd (GFS) on the GFS Hire Purchase agreement executed by the customer (enclosed copy of MYKAD for record):</p>
-          <table>
-            <tr><th width="8%">No.</th><th width="34%">Full Name</th><th width="22%">IC Number</th><th width="18%">Designation</th><th width="18%">Specimen Signature</th></tr>
-            <tr><td height="36">1)</td><td></td><td></td><td></td><td></td></tr>
-            <tr><td height="36">2)</td><td></td><td></td><td></td><td></td></tr>
-            <tr><td height="36">3)</td><td></td><td></td><td></td><td></td></tr>
-          </table>
-          <p>Yours faithfully,<br/><br/><br/>________________________________________<br/>Dealer's Company Stamp &amp; Signature &nbsp;|&nbsp; Name: ___________________ &nbsp;|&nbsp; Date: ___________________</p>
-
-          <div class="page-break"></div>
-
-          <h2>UNDERTAKING AND INDEMNITY FOR CONFIDENTIALITY AND NON-DISCLOSURE</h2>
-          <p><strong>[Print on Dealer's Letterhead]</strong> &nbsp;&nbsp;&nbsp; Date: _______________________</p>
-          <p><strong>GFS TECHNOLOGY SDN BHD</strong> (201901031320 / 1340650-H)<br/>No.30-G &amp; 30-M, Jalan Seri Utara, Seri Utara Business Park, 68100 Kuala Lumpur</p>
-          <p>We, ______________________________________ (Reg No.: ______________________), confirm that we have obtained our customer's prior written consent to submit hire purchase application(s) and Customer's Data to GFS, undertake to keep all Customer's Data strictly confidential in compliance with the Malaysian Personal Data Protection Act 2010 (PDPA), ensure access strictly on a need-to-know basis, and indemnify GFS against all losses, claims, fines, or expenses arising from any breach.</p>
-          <p>Thank you. Yours faithfully,<br/><br/><br/>________________________________________<br/>Authorised Signatory &amp; Company Stamp<br/>Name: ___________________________ &nbsp;|&nbsp; NRIC No.: ___________________________ &nbsp;|&nbsp; Designation: ___________________________</p>
-        `
-      },
-
-      hp_application: {
-        filename: "GFS_HP_Application_Form_With_Consent.doc",
-        title: "GFS Hire Purchase Application Form with Consent Form",
-        html: `
-          <div class="doc-header">
-            <h1>GENIE FINANCING — GFS TECHNOLOGY SDN BHD</h1>
-            <p>SSM ID: 201901031320 | Co Reg No.: 1340650-H &bull; A Subsidiary of CARRO Group</p>
-          </div>
-
-          <h2>LETTER OF CONSENT FOR DISCLOSURE OF CREDIT INFORMATION (HIRER)</h2>
-          <p><strong>Attention: GFS TECHNOLOGY SDN BHD (Co. No. 201901031320/1340650-H)</strong></p>
-          <p>Pursuant to the Credit Reporting Agencies Act 2010 ("Act"), I/We, ____________________________________________ (NRIC/Company Reg No.: __________________________) of Address: ______________________________________________________________________, do hereby give consent to GFS TECHNOLOGY SDN BHD to obtain and/or disclose any Credit Information relating to me from and/or to Experian Information Services (Malaysia) Sdn Bhd, CTOS Data Systems Sdn Bhd, Credit Bureau Malaysia Sdn Bhd, FIS Data Reference Sdn Bhd or any source deemed appropriate to verify my credit history.</p>
-          <table>
-            <tr><td width="25%"><strong>Signature &amp; Chop:</strong></td><td height="45"></td><td width="20%"><strong>Date:</strong></td><td></td></tr>
-            <tr><td><strong>Name:</strong></td><td></td><td><strong>NRIC:</strong></td><td></td></tr>
-            <tr><td><strong>Phone:</strong></td><td></td><td><strong>Email:</strong></td><td></td></tr>
-          </table>
-
-          <h2>LETTER OF CONSENT FOR DISCLOSURE OF CREDIT INFORMATION (GUARANTOR)</h2>
-          <p>Pursuant to the Credit Reporting Agencies Act 2010 ("Act"), I/We, ____________________________________________ (NRIC/Company Reg No.: __________________________) of Address: ______________________________________________________________________, do hereby give consent to GFS TECHNOLOGY SDN BHD to obtain and/or disclose any Credit Information relating to me from and/or to Experian, CTOS, Credit Bureau Malaysia, FIS Data Reference or any source deemed appropriate.</p>
-          <table>
-            <tr><td width="25%"><strong>Signature &amp; Chop:</strong></td><td height="45"></td><td width="20%"><strong>Date:</strong></td><td></td></tr>
-            <tr><td><strong>Name:</strong></td><td></td><td><strong>NRIC:</strong></td><td></td></tr>
-            <tr><td><strong>Phone:</strong></td><td></td><td><strong>Email:</strong></td><td></td></tr>
-          </table>
-
-          <div class="page-break"></div>
-
-          <h2>HIRE PURCHASE APPLICATION FORM (GFS/HP Application Form)</h2>
-          <table>
-            <tr><th colspan="4">PART A: PARTICULAR OF GOODS</th></tr>
-            <tr><td width="22%"><strong>Dealer Name</strong></td><td width="28%"></td><td width="22%"><strong>Dealer ID</strong></td><td width="28%"></td></tr>
-            <tr><td><strong>Salesman Name</strong></td><td></td><td><strong>Salesman HP No.</strong></td><td></td></tr>
-            <tr><td><strong>Registration No.</strong></td><td></td><td><strong>Vehicle Year Make</strong></td><td></td></tr>
-            <tr><td><strong>Vehicle Make &amp; Model</strong></td><td></td><td><strong>C.C.</strong></td><td></td></tr>
-          </table>
-
-          <table>
-            <tr><th colspan="4">PART B: INDIVIDUAL APPLICANT (HIRER)</th></tr>
-            <tr><td width="22%"><strong>Name as in NRIC</strong></td><td colspan="3"></td></tr>
-            <tr><td><strong>NRIC No.</strong></td><td></td><td><strong>Age / Marital Status</strong></td><td></td></tr>
-            <tr><td><strong>Home Address</strong></td><td colspan="3" height="28"></td></tr>
-            <tr><td><strong>Mailing Address</strong></td><td colspan="3" height="28"></td></tr>
-            <tr><td><strong>Handphone No.</strong></td><td></td><td><strong>Home Telephone</strong></td><td></td></tr>
-            <tr><td><strong>Email</strong></td><td></td><td><strong>Education Level</strong></td><td></td></tr>
-            <tr><td><strong>Property Ownership</strong></td><td>Owned / Rented / Family</td><td><strong>Length of Stay</strong></td><td></td></tr>
-            <tr><td><strong>Name of Employer</strong></td><td></td><td><strong>Occupation / Business</strong></td><td></td></tr>
-            <tr><td><strong>Employer Address</strong></td><td colspan="3"></td></tr>
-            <tr><td><strong>Length of Employment</strong></td><td></td><td><strong>Gross Monthly Income</strong></td><td>RM</td></tr>
-            <tr><td><strong>Reference 1 (Name/Tel)</strong></td><td></td><td><strong>Relationship</strong></td><td></td></tr>
-            <tr><td><strong>Reference 2 (Name/Tel)</strong></td><td></td><td><strong>Relationship</strong></td><td></td></tr>
-          </table>
-
-          <table>
-            <tr><th colspan="4">PART C: FINANCING DETAILS</th></tr>
-            <tr><td width="22%"><strong>Selling Price</strong></td><td width="28%">RM</td><td width="22%"><strong>Loan Amount</strong></td><td width="28%">RM</td></tr>
-            <tr><td><strong>Interest Rate</strong></td><td>%</td><td><strong>Tenure (Months)</strong></td><td></td></tr>
-            <tr><td><strong>Instalment Amount</strong></td><td>RM</td><td><strong>Final Instalment</strong></td><td>RM</td></tr>
-          </table>
-
-          <table>
-            <tr><th colspan="4">PART D: GUARANTOR 1 &amp; GUARANTOR 2</th></tr>
-            <tr><td width="22%"><strong>Guarantor 1 Name</strong></td><td width="28%"></td><td width="22%"><strong>NRIC No. / Age</strong></td><td width="28%"></td></tr>
-            <tr><td><strong>Home Address</strong></td><td colspan="3"></td></tr>
-            <tr><td><strong>Handphone / Email</strong></td><td></td><td><strong>Relationship to Hirer</strong></td><td></td></tr>
-            <tr><td><strong>Employer Name</strong></td><td></td><td><strong>Gross Monthly Income</strong></td><td>RM</td></tr>
-            <tr><td width="22%"><strong>Guarantor 2 Name</strong></td><td width="28%"></td><td width="22%"><strong>NRIC No. / Age</strong></td><td width="28%"></td></tr>
-            <tr><td><strong>Home Address</strong></td><td colspan="3"></td></tr>
-            <tr><td><strong>Handphone / Email</strong></td><td></td><td><strong>Relationship to Hirer</strong></td><td></td></tr>
-            <tr><td><strong>Employer Name</strong></td><td></td><td><strong>Gross Monthly Income</strong></td><td>RM</td></tr>
-          </table>
-
-          <h3>PART E: DECLARATION / DISCLOSURE (PDPA &amp; CRA)</h3>
-          <p class="small">I/We confirm that I/we have read, understood, and agreed to GFS Technology Sdn Bhd's Privacy Notice (www.gfstech.com.my) and authorize GFS to process and disclose credit information pursuant to the Credit Reporting Agencies Act 2010. I/We declare that all information given is true and accurate.</p>
-          <table>
-            <tr>
-              <th width="34%">Signature of Hirer<br/><span style="font-weight:normal;font-size:10px;">Tandatangan Penyewa</span></th>
-              <th width="33%">Signature of Guarantor 1<br/><span style="font-weight:normal;font-size:10px;">Tandatangan Penjamin 1</span></th>
-              <th width="33%">Signature of Guarantor 2<br/><span style="font-weight:normal;font-size:10px;">Tandatangan Penjamin 2</span></th>
-            </tr>
-            <tr><td height="55"></td><td></td><td></td></tr>
-            <tr><td>Name:<br/>Date:</td><td>Name:<br/>Date:</td><td>Name:<br/>Date:</td></tr>
-          </table>
-        `
-      },
-
-      buyback_letter: {
-        filename: "GFS_Buyback_and_Indemnity_Letter_Used_Recond.doc",
-        title: "Buyback Letter & Indemnity Letter (For Used Recond)",
-        html: `
-          <div class="doc-header">
-            <h1>LETTER OF UNDERTAKING &amp; INDEMNITY (FOR USED RECOND)</h1>
-            <p>Required when original AP (K1 &amp; JK69) documents are missing / cannot be located</p>
-          </div>
-
-          <h3>PART 1: DEALER LETTER OF UNDERTAKING AND INDEMNITY</h3>
-          <p><strong>[Print on Dealer Company Letterhead]</strong></p>
-          <p>Date: _________________________</p>
-          <p><strong>GFS TECHNOLOGY SDN BHD</strong><br/>
-          Unit 3B-07-01, Level 7, Tower 3B, UOA Business Park,<br/>
-          No. 1, Jalan Pengaturcara U1/51A, Section U1,<br/>
-          40150 Shah Alam, Selangor Darul Ehsan.</p>
-
-          <p>Dear Sirs,</p>
-          <p><strong><u>RE: LETTER OF UNDERTAKING AND INDEMNITY (USED RECOND — MISSING AP K1 &amp; JK69)</u></strong></p>
-
-          <table>
-            <tr><td width="30%"><strong>HIRER NAME</strong></td><td></td></tr>
-            <tr><td><strong>NRIC NO.</strong></td><td></td></tr>
-            <tr><td><strong>VEHICLE NO.</strong></td><td></td></tr>
-            <tr><td><strong>MAKE &amp; MODEL</strong></td><td></td></tr>
-            <tr><td><strong>ENGINE NO.</strong></td><td></td></tr>
-            <tr><td><strong>CHASSIS NO.</strong></td><td></td></tr>
-            <tr><td><strong>FINANCIER</strong></td><td><strong>GFS TECHNOLOGY SDN BHD</strong></td></tr>
-          </table>
-
-          <p>We, _________________________________________________ (Company Reg No.: _______________________) acknowledged that the AP (K1 and JK69) for the vehicle mentioned above had lost and could not be located anymore.</p>
-          <p>As such, we undertake to you as the proposed HP Owner, we will compensate you and keep you indemnified against all loss and expenses, including but not limited to the whole Hire Purchase price for the vehicle, in the event there is any issue arising regarding the vehicle whether originated from the Hirer or any other party.</p>
-
-          <p>Thank you.<br/>Yours sincerely,</p>
-          <br/><br/>
-          <p>____________________________________________________<br/>
-          <strong>Authorised Signatory &amp; Dealer Company Stamp</strong><br/>
-          Name: _______________________________________<br/>
-          NRIC: _______________________________________<br/>
-          Designation: _________________________________</p>
-
-          <div class="page-break"></div>
-
-          <h3>PART 2: HIRER WAIVER &amp; UNDERTAKING LETTER</h3>
-          <p><strong>Hirer Name:</strong> _________________________________________<br/>
-          <strong>NRIC No.:</strong> ___________________________________________<br/>
-          <strong>Address:</strong> _______________________________________________________________________</p>
-          <p>Date: _________________________</p>
-
-          <p><strong>GFS TECHNOLOGY SDN BHD</strong><br/>
-          Unit 3B-07-01, Level 7, Tower 3B, UOA Business Park,<br/>
-          No. 1, Jalan Pengaturcara U1/51A, Section U1,<br/>
-          40150 Shah Alam, Selangor Darul Ehsan.</p>
-
-          <p>Dear Sirs,</p>
-          <table>
-            <tr><td width="30%"><strong>FINANCIER</strong></td><td><strong>GFS TECHNOLOGY SDN BHD</strong></td></tr>
-            <tr><td><strong>VEHICLE NO.</strong></td><td></td></tr>
-            <tr><td><strong>MAKE &amp; MODEL</strong></td><td></td></tr>
-            <tr><td><strong>ENGINE NO.</strong></td><td></td></tr>
-            <tr><td><strong>CHASSIS NO.</strong></td><td></td></tr>
-          </table>
-
-          <p>I, _________________________________________ (NRIC: __________________________) have applied Hire Purchase facility from your goodselves for the abovementioned vehicle.</p>
-          <p>I would like to inform that the permit AP (K1 and JK69) for the vehicle had lost and could not be located anymore.</p>
-          <p>As such, I would like to seek your indulgence to waive the requirement for these documents.</p>
-          <p>I hereby undertake that I will not raise any issue regarding these documents against GFS Technology Sdn Bhd.</p>
-
-          <p>Thank you.<br/>Yours sincerely,</p>
-          <br/><br/>
-          <p>____________________________________________________<br/>
-          <strong>Hirer Signature</strong><br/>
-          Name: _______________________________________<br/>
-          NRIC: _______________________________________</p>
-        `
-      }
-    };
-
-    function buildPrintableDocument(formKey) {
-      const tpl = FORM_TEMPLATES[formKey];
-      return `<!DOCTYPE html>
-<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <title>${tpl.title}</title>
-  <style>
-    body { font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #111827; line-height: 1.45; margin: 24px; }
-    .doc-header { border-bottom: 2px solid #1C71C7; padding-bottom: 8px; margin-bottom: 14px; text-align: center; }
-    .doc-header h1 { font-size: 16px; color: #0F3057; margin: 0 0 4px 0; }
-    .doc-header p { font-size: 10px; color: #4B5563; margin: 2px 0; }
-    h2 { font-size: 13px; background: #E3F2FD; color: #0F3057; padding: 6px 10px; border-left: 4px solid #1C71C7; margin: 14px 0 8px 0; }
-    h3 { font-size: 12px; color: #0F3057; margin: 12px 0 6px 0; text-transform: uppercase; }
-    table { width: 100%; border-collapse: collapse; margin-bottom: 12px; }
-    th, td { border: 1px solid #94A3B8; padding: 6px 8px; text-align: left; vertical-align: top; font-size: 11px; }
-    th { background: #F1F5F9; color: #0F3057; }
-    .small { font-size: 10px; color: #374151; text-align: justify; }
-    .page-break { page-break-before: always; margin-top: 24px; border-top: 1px dashed #CBD5E1; padding-top: 12px; }
-    @media print {
-      body { margin: 12mm; }
-      .no-print { display: none !important; }
-      .page-break { border-top: none; margin-top: 0; padding-top: 0; }
-    }
-  </style>
-</head>
-<body>
-  <div class="no-print" style="background:#E3F2FD;border:1px solid #93CEFB;padding:10px 14px;border-radius:10px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;">
-    <span style="font-weight:bold;color:#0F3057;">${tpl.title}</span>
-    <button onclick="window.print()" style="background:#1C71C7;color:#fff;border:none;padding:8px 16px;border-radius:8px;font-weight:bold;cursor:pointer;">Print / Save as PDF</button>
-  </div>
-  ${tpl.html}
-</body>
-</html>`;
-    }
-
-    // Direct .doc file download for dealers
-    function downloadForm(formKey) {
-      const tpl = FORM_TEMPLATES[formKey];
-      if (!tpl) return;
-      const fullHtml = buildPrintableDocument(formKey);
-      const blob = new Blob(["\ufeff", fullHtml], { type: "application/msword;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      link.href = url;
-      link.download = tpl.filename;
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-      showToast(`Downloading ${tpl.filename}...`);
-    }
-
-    // Open clean printable preview window for mobile/desktop
-    function previewForm(formKey) {
-      const tpl = FORM_TEMPLATES[formKey];
-      if (!tpl) return;
-      const win = window.open("", "_blank");
-      if (win) {
-        win.document.open();
-        win.document.write(buildPrintableDocument(formKey));
-        win.document.close();
-      } else {
-        showToast("Please allow pop-ups to preview the form.");
-      }
-    }
-
-    // Initialize checklist on page load
     window.addEventListener("DOMContentLoaded", () => {
       renderChecklist();
     });
